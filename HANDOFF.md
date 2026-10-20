@@ -5,8 +5,8 @@ Last updated 2026-10-20. Read this, then `scripts/cv_harness.py` and `runs/*/rec
 ## Goal
 Zindi challenge: predict the probability that a mobile-money customer has liquidity stress in the next 30 days (`liquidity_stress_next_30d`).
 40,000 train rows (15% positive), 30,000 test rows, 183 features (6 months of monthly transaction aggregates + profile). Submission = `ID,Target` with **probabilities only**.
-**Metric (verified from the Evaluation text, 2026-10-20): 60% Log Loss + 40% ROC-AUC**, each normalised so higher is better, weighted average. How Zindi normalises log loss is NOT documented (the multi-metric article only says normalisation exists, anchored on the starter notebook for regression-type losses). Starter notebook (LR, class_weight=balanced) scores about log loss 0.595 / AUC 0.753 on its own split. The 'proxy' in the harness is only a rough reminder, not the leaderboard formula.
-Submissions: 0 of 200 used (2026-10-20); the per-day limit is not shown. Nothing submitted yet.
+**Metric (verified from the Evaluation text, 2026-10-20): 60% Log Loss + 40% ROC-AUC**, each normalised so higher is better, weighted average. **Leaderboard formula, solved 2026-10-20 from five visible rows (fits to 7 decimals): score = 0.6 * (1 - LogLoss/0.595) + 0.4 * AUC**; 0.595 = the starter notebook's log loss. So 0.01 of log loss is worth 0.0101 score and 0.01 of AUC only 0.0040 (log loss is 2.5x more valuable per unit). The harness 'proxy' column is exactly this formula.
+Submissions: 1 of 200 used (2026-10-20). **First public result: score 0.699993 (log loss 0.257042, AUC 0.897988), rank 34.** Rank 1: 0.741339 (log loss 0.226239, AUC 0.923699); ranks 1-4 cluster at log loss 0.2262-0.2273 and AUC 0.9232-0.9237, so a specific signal we do not yet have separates us (gap 0.0413 score = 75% log loss + 25% AUC). Which file was submitted is not recorded here (ask the user).
 
 ## State
 - Data checks: no duplicates, no nulls, no ID/row-order leak; train and test are indistinguishable (adversarial AUC 0.499), so cross-validation is trustworthy.
