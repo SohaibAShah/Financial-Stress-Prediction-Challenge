@@ -6,7 +6,7 @@ Last updated 2026-10-20. Read this, then `scripts/cv_harness.py` and `runs/*/rec
 Zindi challenge: predict the probability that a mobile-money customer has liquidity stress in the next 30 days (`liquidity_stress_next_30d`).
 40,000 train rows (15% positive), 30,000 test rows, 183 features (6 months of monthly transaction aggregates + profile). Submission = `ID,Target` with **probabilities only**.
 **Metric (verified from the Evaluation text, 2026-10-20): 60% Log Loss + 40% ROC-AUC**, each normalised so higher is better, weighted average. **Leaderboard formula, solved 2026-10-20 from five visible rows (fits to 7 decimals): score = 0.6 * (1 - LogLoss/0.595) + 0.4 * AUC**; 0.595 = the starter notebook's log loss. So 0.01 of log loss is worth 0.0101 score and 0.01 of AUC only 0.0040 (log loss is 2.5x more valuable per unit). The harness 'proxy' column is exactly this formula.
-Submissions: 1 of 200 used (2026-10-20). **First public result: score 0.699993 (log loss 0.257042, AUC 0.897988), rank 34.** Rank 1: 0.741339 (log loss 0.226239, AUC 0.923699); ranks 1-4 cluster at log loss 0.2262-0.2273 and AUC 0.9232-0.9237, so a specific signal we do not yet have separates us (gap 0.0413 score = 75% log loss + 25% AUC). Which file was submitted is not recorded here (ask the user).
+Submissions: 1 of 200 used (2026-10-20). **First public result: score 0.699993 (log loss 0.257042, AUC 0.897988), rank 34.** Rank 1: 0.741339 (log loss 0.226239, AUC 0.923699); ranks 1-4 cluster at log loss 0.2262-0.2273 and AUC 0.9232-0.9237, so a specific signal we do not yet have separates us (gap 0.0413 score = 75% log loss + 25% AUC). The submitted file was `submissions/sub_ensemble_equal_calibrated.csv` (user confirmed). Its public log loss 0.2570 / AUC 0.8980 beat the CV estimate 0.2628 / 0.8940, plausibly because test predictions average five fold models.
 
 ## State
 - Data checks: no duplicates, no nulls, no ID/row-order leak; train and test are indistinguishable (adversarial AUC 0.499), so cross-validation is trustworthy.
@@ -22,6 +22,9 @@ Submissions: 1 of 200 used (2026-10-20). **First public result: score 0.699993 (
 - Honest CV: `.venv/bin/python scripts/cv_harness.py --name <run> --features engineered|raw --repeats 3 --folds 5` -> `runs/<run>_<time>/record.json` (+ oof.npy, test.npy). Early stopping uses an inner split; mean +/- std over repeats gives the noise level (differences smaller than it are not real).
 - Rebuild the prepared submissions: `.venv/bin/python scripts/make_calibrated_submission.py` (refuses to overwrite).
 - The older pipeline `train.py` + `src/` trains LR/LGB/XGB/CatBoost (5-fold) and writes `oof/` and `submissions/`.
+
+## Reproducibility
+Seeds: `--seed` (default 42) drives the outer fold splits (seed+repeat), the inner early-stopping split and every LightGBM model (`random_state`); the calibration folds use `random_state=7`. Verified 2026-10-20: rerunning the same configuration gives bit-identical OOF and test predictions, also with 1 thread instead of 3 (LightGBM 4.x, this machine). Cross-machine or cross-version identity is not guaranteed; the record stores package versions. Exploration scripts outside the repo used fixed fold seeds but are not provenance-grade.
 
 ## Rules (do not break)
 - Provenance: every result records code commit, data hash and seed (the harness does). Report only runs that match the current code and data.
