@@ -1,0 +1,10 @@
+# environment and caches
+.venv/
+__pycache__/
+catboost_info/
+*.pyc
+# competition data (Zindi rules: do not redistribute) and Windows download markers
+/data/
+*:Zone.Identifier
+# large artefacts
+/models/

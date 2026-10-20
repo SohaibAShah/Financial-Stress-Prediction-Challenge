@@ -1,0 +1,25 @@
+{
+ "created": "2026-10-20T13:31:43",
+ "script_sha256": "eb094712cf4f7694cb2a2ecc02f9a0f82f372772c1b67377c80845d968027d86",
+ "python": "3.11.17",
+ "sklearn": "1.9.1",
+ "numpy": "2.4.6",
+ "train_sha256": "d7b5f10e7f7855644337ad2a8f460f8581596ffc787b0a1e11944bf7ed46f185",
+ "test_sha256": "d77a87cd19d06e364cad49404fdd1f60172d35812e6572ffbaf774e8fc0200a6",
+ "clip": 0.0001,
+ "inputs": {
+  "oof/oof_lgb.npy": "1fa638d5717c8bf11d95da47ffb20857364350395c6ae719735f15b0e6aabe91",
+  "oof/test_lgb.npy": "e11079e901deb74cb1bc15d06d4fb46bbae43daf6071a8f46222fc5b20724b14",
+  "oof/oof_xgb.npy": "f0d80dc56cc6cdea0952b35136b14f081e6471b1e5e94f6875b91bce91e4bedd",
+  "oof/test_xgb.npy": "7ce2927bbc87bb72bc70448445928b25b2a8891447a4e97dfb43de6bb9c4e8b3",
+  "oof/oof_cb.npy": "63ce426e5ffffb45a3f486717786577f98132933b23883b9598ee1589e7fa882",
+  "oof/test_cb.npy": "4a7e62c0e493e6992230a91b7101b262dcf42602abf3d3406a62b459612bb847"
+ },
+ "what": "constant prior probe",
+ "oof_logloss": 0.4227090878059909,
+ "oof_auc": 0.5,
+ "file_sha256": "e0fd1c6bce86527bcd76a63bd6e70df09e27f5a3c733f9433f0585068486642e",
+ "target_mean": 0.15,
+ "target_min": 0.15,
+ "target_max": 0.15
+}

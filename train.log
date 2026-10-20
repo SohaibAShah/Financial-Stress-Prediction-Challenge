@@ -1,0 +1,113 @@
+========================================================================
+  ZINDI FINANCIAL / LIQUIDITY STRESS PREDICTION CHALLENGE
+  Multi-Metric Evaluation: 60% Log Loss + 40% ROC-AUC
+  Stratified 5-Fold Cross-Validation & Calibrated Multi-Model Blending
+========================================================================
+
+[1/6] Loading Raw Datasets...
+Train Shape: (40000, 184)
+Test Shape : (30000, 183)
+Target distribution: 0=34000, 1=6000 (Positive rate: 0.1500)
+
+[2/6] Feature Engineering & Domain Interactions...
+Engineering features on train set...
+Engineering features on test set...
+Engineered Feature Space: 299 features
+
+[3/6] Running Baseline Logistic Regression (5-Fold CV)...
+--> Baseline Logistic Regression OOF -> LogLoss: 0.35529 | ROC-AUC: 0.78489
+Submission saved: submissions/sub_baseline_logreg.csv
+  Shape: (30000, 2)
+  Stats - Min: 0.00000, Mean: 0.15114, Max: 0.99976
+
+[4/6] Running LightGBM Gradient Boosting...
+
+========== Training LightGBM (Stratified 5-Fold) ==========
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+LGB Fold 1 -> LogLoss: 0.26019 | ROC-AUC: 0.89621 (Best Iter: 419)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+LGB Fold 2 -> LogLoss: 0.26231 | ROC-AUC: 0.89628 (Best Iter: 432)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+LGB Fold 3 -> LogLoss: 0.27115 | ROC-AUC: 0.89042 (Best Iter: 285)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+LGB Fold 4 -> LogLoss: 0.26924 | ROC-AUC: 0.88953 (Best Iter: 360)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+LGB Fold 5 -> LogLoss: 0.26814 | ROC-AUC: 0.89029 (Best Iter: 304)
+==> LightGBM Overall OOF -> LogLoss: 0.26621 | ROC-AUC: 0.89242
+Submission saved: submissions/sub_lgb_5fold.csv
+  Shape: (30000, 2)
+  Stats - Min: 0.00269, Mean: 0.14341, Max: 0.99587
+
+Top 15 Most Influential Features (LightGBM):
+  m4_daily_avg_bal                   : 267.8
+  m5_daily_avg_bal                   : 252.4
+  m3_daily_avg_bal                   : 230.0
+  bal_recent_vs_mean                 : 200.6
+  bal_ratio_m1_m6                    : 180.4
+  cv_daily_avg_bal                   : 171.2
+  m2_daily_avg_bal                   : 166.2
+  bal_ratio_m1_m2                    : 149.4
+  bal_diff_m1_m3                     : 143.6
+  m3_inflow_val                      : 133.2
+  m2_inflow_val                      : 129.8
+  inflow_diff_m1_m2                  : 121.8
+  m2_burn_ratio                      : 111.8
+  m3_bal_coverage_days               : 109.4
+  m1_burn_ratio                      : 108.0
+
+[5/6] Running XGBoost Gradient Boosting...
+
+========== Training XGBoost (Hist, Stratified 5-Fold) ==========
+XGB Fold 1 -> LogLoss: 0.26738 | ROC-AUC: 0.89015 (Best Iter: 362)
+XGB Fold 2 -> LogLoss: 0.27207 | ROC-AUC: 0.88741 (Best Iter: 332)
+XGB Fold 3 -> LogLoss: 0.27510 | ROC-AUC: 0.88776 (Best Iter: 312)
+XGB Fold 4 -> LogLoss: 0.27428 | ROC-AUC: 0.88528 (Best Iter: 375)
+XGB Fold 5 -> LogLoss: 0.27712 | ROC-AUC: 0.88072 (Best Iter: 321)
+==> XGBoost Overall OOF -> LogLoss: 0.27319 | ROC-AUC: 0.88621
+Submission saved: submissions/sub_xgb_5fold.csv
+  Shape: (30000, 2)
+  Stats - Min: 0.00139, Mean: 0.13785, Max: 0.99436
+
+[6/6] Running CatBoost Gradient Boosting...
+
+========== Training CatBoost (Stratified 5-Fold) ==========
+CatBoost Fold 1 -> LogLoss: 0.26484 | ROC-AUC: 0.89312 (Best Iter: 399)
+CatBoost Fold 2 -> LogLoss: 0.26761 | ROC-AUC: 0.89450 (Best Iter: 399)
+CatBoost Fold 3 -> LogLoss: 0.27245 | ROC-AUC: 0.89230 (Best Iter: 398)
+CatBoost Fold 4 -> LogLoss: 0.27018 | ROC-AUC: 0.88980 (Best Iter: 399)
+CatBoost Fold 5 -> LogLoss: 0.27433 | ROC-AUC: 0.88469 (Best Iter: 399)
+==> CatBoost Overall OOF -> LogLoss: 0.26988 | ROC-AUC: 0.89081
+Submission saved: submissions/sub_catboost_5fold.csv
+  Shape: (30000, 2)
+  Stats - Min: 0.00415, Mean: 0.15010, Max: 0.99668
+
+========================================================================
+  CROSS-VALIDATION BENCHMARK COMPARISON
+========================================================================
+Model                            | LogLoss (60%)  | ROC-AUC (40%) 
+------------------------------------------------------------------------
+1. Baseline Logistic Regression  | 0.35529        | 0.78489       
+2. LightGBM (5-Fold)             | 0.26621        | 0.89242       
+3. XGBoost (5-Fold)              | 0.27319        | 0.88621       
+4. CatBoost (5-Fold)             | 0.26988        | 0.89081       
+------------------------------------------------------------------------
+5. Equal-Weight Ensemble (LGB+XGB+CB) | 0.26598        | 0.89402       
+6. Calibrated Optimal Ensemble   | 0.26499        | 0.89449       
+========================================================================
+Optimal Ensemble Weights: LightGBM: 0.689, XGBoost: 0.000, CatBoost: 0.311
+Submission saved: submissions/sub_ensemble_equal.csv
+  Shape: (30000, 2)
+  Stats - Min: 0.00312, Mean: 0.14379, Max: 0.99490
+Submission saved: submissions/sub_ensemble_weighted.csv
+  Shape: (30000, 2)
+  Stats - Min: 0.00339, Mean: 0.14549, Max: 0.99612
+
+========================================================================
+  ALL 5 SUBMISSIONS GENERATED AND VERIFIED SUCCESSFULLY!
+  Primary Recommended Submission: submissions/sub_ensemble_weighted.csv
+========================================================================
