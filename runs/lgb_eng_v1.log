@@ -1,0 +1,9 @@
+Engineering features on train set...
+Engineering features on test set...
+repeat 0: logloss 0.26893 AUC 0.88941 proxy 0.68458 (80s)
+repeat 1: logloss 0.26641 AUC 0.89327 proxy 0.68866 (161s)
+repeat 2: logloss 0.26746 AUC 0.89082 proxy 0.68662 (241s)
+
+single repeat: logloss 0.26760 +/- 0.00126, AUC 0.89117 +/- 0.00195
+repeat-averaged OOF: logloss 0.26321 AUC 0.89620 | cross-fitted calibration: logloss 0.26092
+best iteration mean 381 (range [324, 463]); saved /home/syed/PhD/Zindigi_Financial_Stress/runs/lgb_eng_v1_20261020_134448
