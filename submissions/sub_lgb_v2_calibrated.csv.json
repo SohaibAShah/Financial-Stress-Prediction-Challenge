@@ -1,0 +1,40 @@
+{
+ "run": "runs/lgb_v2_v1_20261020_145513",
+ "run_record_sha256": "f766a01e5cf23262a505550b00014881a4d95263ecaed75551ffa97bd84dfb12",
+ "oof_sha256": "ae83e3b87091e3d06983152c2c0a59b21c3c782d4cbda17bf0203d1fcd9449f1",
+ "test_sha256": "01c7906907154f44f7e543843cbd75254ba1d0e3fbb8e8b5f24120cc52b79152",
+ "file_sha256": "f3729b8d92e4be912e4830509f7f0b5a077b0423b72bcc4713f6dbd66c9df6cc",
+ "clip": 0.0001,
+ "calibrator_slope": 1.070330954934425,
+ "calibrator_intercept": 0.15253889566827666,
+ "oof_logloss_raw": 0.24471262511994318,
+ "oof_auc": 0.9108285735294116,
+ "oof_logloss_crossfit_calibrated": 0.2441909133061693,
+ "estimated_leaderboard_score_from_oof": 0.7180745935848153,
+ "target_mean": 0.15344593266943285,
+ "note": "estimate uses the verified formula 0.6*(1-LL/0.595)+0.4*AUC on repeat-averaged OOF; the previous submission scored about +0.007 above its OOF estimate",
+ "run_provenance": {
+  "git_commit": "142d27b317fd14b328602e46733053c385bced15",
+  "src_or_harness_modified_since_commit": true,
+  "script_sha256": "9d9eb217b3197676530d8da250aff093ccf2f53f4abdf7a2289edcd69e298d33",
+  "features_sha256": "82cca11d3d16efabd23e7da3fc1fe68396379d64d1fb0e7129d2fd5783824a37",
+  "features_v2_sha256": "297fdf4397a2d14d28c7dd313dd7477db6cd52e85d09b5b1759a32427eef3dd0",
+  "train_sha256": "d7b5f10e7f7855644337ad2a8f460f8581596ffc787b0a1e11944bf7ed46f185",
+  "test_sha256": "d77a87cd19d06e364cad49404fdd1f60172d35812e6572ffbaf774e8fc0200a6",
+  "python": "3.11.17",
+  "lightgbm": "4.7.0",
+  "sklearn": "1.9.1",
+  "numpy": "2.4.6",
+  "pandas": "3.0.6"
+ },
+ "run_args": {
+  "name": "lgb_v2_v1",
+  "features": "v2",
+  "repeats": 3,
+  "folds": 5,
+  "seed": 42,
+  "lr": 0.05,
+  "leaves": 31,
+  "n_jobs": 3
+ }
+}

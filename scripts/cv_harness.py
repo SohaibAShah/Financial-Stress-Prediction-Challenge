@@ -36,7 +36,7 @@ def git_state():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", required=True); ap.add_argument("--features", choices=["raw", "engineered"], default="engineered")
+    ap.add_argument("--name", required=True); ap.add_argument("--features", choices=["raw", "engineered", "v2"], default="engineered")
     ap.add_argument("--repeats", type=int, default=3); ap.add_argument("--folds", type=int, default=5)
     ap.add_argument("--seed", type=int, default=42); ap.add_argument("--lr", type=float, default=0.05)
     ap.add_argument("--leaves", type=int, default=31); ap.add_argument("--n_jobs", type=int, default=3)
@@ -48,8 +48,13 @@ def main():
         X, Xt = ftr[cols], fte[cols]
     else:
         cats = ["gender", "region", "smartphone", "segment", "earning_pattern"]
-        cols = [c for c in train.columns if c not in ("ID", T)]
-        X, Xt = train[cols].copy(), test[cols].copy()
+        if a.features == "v2":
+            from src.features_v2 import create_features_v2
+            tr2, te2 = create_features_v2(train), create_features_v2(test)
+        else:
+            tr2, te2 = train, test
+        cols = [c for c in tr2.columns if c not in ("ID", T)]
+        X, Xt = tr2[cols].copy(), te2[cols].copy()
         for c in cats:
             cat = pd.Categorical(pd.concat([train[c], test[c]])).categories
             X[c] = pd.Categorical(X[c], categories=cat); Xt[c] = pd.Categorical(Xt[c], categories=cat)
@@ -81,7 +86,7 @@ def main():
            "best_iteration_mean": float(np.mean(iters)), "best_iteration_range": [int(min(iters)), int(max(iters))],
            "test_pred_mean": float(tst_m.mean()), "oof_pred_mean": float(oof_m.mean()), "seconds": time.time() - t0,
            "provenance": {"git_commit": git_state()[0], "src_or_harness_modified_since_commit": git_state()[1], "script_sha256": sha(__file__),
-                          "features_sha256": sha(ROOT / "src/features.py"), "train_sha256": sha(ROOT / "data/raw/Train.csv"),
+                          "features_sha256": sha(ROOT / "src/features.py"), "features_v2_sha256": sha(ROOT / "src/features_v2.py"), "train_sha256": sha(ROOT / "data/raw/Train.csv"),
                           "test_sha256": sha(ROOT / "data/raw/Test.csv"), "python": platform.python_version(), "lightgbm": lgb.__version__,
                           "sklearn": sklearn.__version__, "numpy": np.__version__, "pandas": pd.__version__}}
     out = ROOT / "runs" / f"{a.name}_{time.strftime('%Y%m%d_%H%M%S')}"; out.mkdir(parents=True)
