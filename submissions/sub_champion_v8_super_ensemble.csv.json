@@ -1,0 +1,28 @@
+{
+  "created": "2026-10-20T21:10:03",
+  "script_sha256": "5b462be00b01fdd3f692042ec6be8d4cc25b6a5dfe8e6e33ffb12a64d2e5cb2e",
+  "features_sha256": "49a2f68f146bba25e761a9c32a3ccec1e7137c223e04c2dc6b40d84a7e9a0a8c",
+  "train_sha256": "d7b5f10e7f7855644337ad2a8f460f8581596ffc787b0a1e11944bf7ed46f185",
+  "test_sha256": "d77a87cd19d06e364cad49404fdd1f60172d35812e6572ffbaf774e8fc0200a6",
+  "python": "3.11.17",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "n_features": 544,
+  "total_seconds": 907.4,
+  "what": "Champion Multi-Generation Super-Ensemble (v5 + v6 + v7 + v8 Multi-Seed) with Cross-Fitted Platt Calibration",
+  "weights": {
+    "v5_cb": 0.1952,
+    "v6_cb": 0.0459,
+    "v7_cb_multi": 0.4832,
+    "v8_cb_multi": 0.2757,
+    "v8_lgb": 0.0
+  },
+  "oof_logloss_crossfit_calibrated": 0.23279,
+  "oof_auc_crossfit_calibrated": 0.91843,
+  "estimated_leaderboard_score_from_oof": 0.73263,
+  "file_sha256": "ce868682e17832d0a71d62fb60d06334174b8999b397f36d1e26b66296216cbf",
+  "target_mean": 0.15356,
+  "target_min": 0.001957,
+  "target_max": 0.999868
+}

@@ -40,6 +40,12 @@ def main():
     ap.add_argument("--repeats", type=int, default=3); ap.add_argument("--folds", type=int, default=5)
     ap.add_argument("--seed", type=int, default=42); ap.add_argument("--lr", type=float, default=0.05)
     ap.add_argument("--leaves", type=int, default=31); ap.add_argument("--n_jobs", type=int, default=3)
+    ap.add_argument("--min_child_samples", type=int, default=30)
+    ap.add_argument("--colsample", type=float, default=0.7)
+    ap.add_argument("--subsample", type=float, default=0.8)
+    ap.add_argument("--reg_alpha", type=float, default=0.0)
+    ap.add_argument("--reg_lambda", type=float, default=0.0)
+    ap.add_argument("--early_stopping", type=int, default=100)
     a = ap.parse_args()
     train = pd.read_csv(ROOT / "data/raw/Train.csv"); test = pd.read_csv(ROOT / "data/raw/Test.csv"); y = train[T].values
     if a.features == "engineered":
@@ -58,8 +64,9 @@ def main():
         for c in cats:
             cat = pd.Categorical(pd.concat([train[c], test[c]])).categories
             X[c] = pd.Categorical(X[c], categories=cat); Xt[c] = pd.Categorical(Xt[c], categories=cat)
-    params = dict(n_estimators=4000, learning_rate=a.lr, num_leaves=a.leaves, min_child_samples=30, subsample=0.8, subsample_freq=1,
-                  colsample_bytree=0.7, verbose=-1, n_jobs=a.n_jobs)
+    params = dict(n_estimators=4000, learning_rate=a.lr, num_leaves=a.leaves, min_child_samples=a.min_child_samples,
+                  subsample=a.subsample, subsample_freq=1, colsample_bytree=a.colsample,
+                  reg_alpha=a.reg_alpha, reg_lambda=a.reg_lambda, verbose=-1, n_jobs=a.n_jobs)
     oofs, tests, per_repeat, iters = [], [], [], []
     t0 = time.time()
     for r in range(a.repeats):
@@ -67,7 +74,7 @@ def main():
         for f, (tri, vai) in enumerate(StratifiedKFold(a.folds, shuffle=True, random_state=a.seed + r).split(X, y)):
             fit_i, es_i = train_test_split(tri, test_size=0.1, stratify=y[tri], random_state=a.seed + 100 * r + f)
             m = lgb.LGBMClassifier(**params, random_state=a.seed + 100 * r + f)
-            m.fit(X.iloc[fit_i], y[fit_i], eval_set=[(X.iloc[es_i], y[es_i])], callbacks=[lgb.early_stopping(100, verbose=False)])
+            m.fit(X.iloc[fit_i], y[fit_i], eval_set=[(X.iloc[es_i], y[es_i])], callbacks=[lgb.early_stopping(a.early_stopping, verbose=False)])
             oof[vai] = m.predict_proba(X.iloc[vai])[:, 1]; tst += m.predict_proba(Xt)[:, 1] / a.folds; iters.append(int(m.best_iteration_))
         ll, auc = log_loss(y, oof), roc_auc_score(y, oof)
         per_repeat.append({"repeat": r, "logloss": ll, "auc": auc, "proxy": proxy(ll, auc)}); oofs.append(oof); tests.append(tst)

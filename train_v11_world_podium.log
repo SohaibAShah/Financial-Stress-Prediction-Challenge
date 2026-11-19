@@ -1,0 +1,97 @@
+===========================================================================
+ WORLD TOP-3 PUSH PIPELINE (FEATURE SET V11 - BANKING BUFFER & DUAL-DEPTH) 
+ CatBoost Depth=6 (3-Seed) + CatBoost Depth=5 (3-Seed) + LightGBM + XGBoost 
+===========================================================================
+
+[1/5] Loading Raw Data & Generating Feature Set v11...
+Features computed in 3.6s. Total columns: 601
+Total modeling features: 599
+
+[2/5] Training 5-Fold Stratified CV Models...
+
+--- Fold 1 / 5 ---
+  CB D6 S  42 Fold 1: LogLoss 0.22485 | AUC 0.92542 | Proxy 0.74343 | Iter 360 (66.2s)
+  CB D6 S 100 Fold 1: LogLoss 0.22316 | AUC 0.92645 | Proxy 0.74554 | Iter 607 (100.4s)
+  CB D6 S2024 Fold 1: LogLoss 0.22455 | AUC 0.92581 | Proxy 0.74388 | Iter 374 (66.7s)
+  CB D5 S  42 Fold 1: LogLoss 0.22457 | AUC 0.92574 | Proxy 0.74384 | Iter 492 (60.4s)
+  CB D5 S 100 Fold 1: LogLoss 0.22413 | AUC 0.92585 | Proxy 0.74432 | Iter 669 (78.6s)
+  CB D5 S2024 Fold 1: LogLoss 0.22396 | AUC 0.92625 | Proxy 0.74466 | Iter 534 (60.6s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM    Fold 1: LogLoss 0.22621 | AUC 0.92496 | Proxy 0.74187 | Iter 310 (36.5s)
+  XGBoost     Fold 1: LogLoss 0.22730 | AUC 0.92465 | Proxy 0.74065 | Iter 272 (35.3s)
+
+--- Fold 2 / 5 ---
+  CB D6 S  42 Fold 2: LogLoss 0.22903 | AUC 0.92174 | Proxy 0.73774 | Iter 389 (69.2s)
+  CB D6 S 100 Fold 2: LogLoss 0.22845 | AUC 0.92191 | Proxy 0.73839 | Iter 546 (90.4s)
+  CB D6 S2024 Fold 2: LogLoss 0.22915 | AUC 0.92155 | Proxy 0.73754 | Iter 471 (79.3s)
+  CB D5 S  42 Fold 2: LogLoss 0.22973 | AUC 0.92171 | Proxy 0.73703 | Iter 354 (46.4s)
+  CB D5 S 100 Fold 2: LogLoss 0.22902 | AUC 0.92185 | Proxy 0.73779 | Iter 456 (57.2s)
+  CB D5 S2024 Fold 2: LogLoss 0.22942 | AUC 0.92170 | Proxy 0.73734 | Iter 358 (47.2s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM    Fold 2: LogLoss 0.23249 | AUC 0.91955 | Proxy 0.73338 | Iter 219 (28.3s)
+  XGBoost     Fold 2: LogLoss 0.23131 | AUC 0.92022 | Proxy 0.73483 | Iter 307 (36.1s)
+
+--- Fold 3 / 5 ---
+  CB D6 S  42 Fold 3: LogLoss 0.23393 | AUC 0.91756 | Proxy 0.73113 | Iter 440 (75.7s)
+  CB D6 S 100 Fold 3: LogLoss 0.23404 | AUC 0.91741 | Proxy 0.73096 | Iter 378 (68.2s)
+  CB D6 S2024 Fold 3: LogLoss 0.23477 | AUC 0.91681 | Proxy 0.72999 | Iter 323 (61.2s)
+  CB D5 S  42 Fold 3: LogLoss 0.23464 | AUC 0.91694 | Proxy 0.73016 | Iter 438 (57.0s)
+  CB D5 S 100 Fold 3: LogLoss 0.23408 | AUC 0.91758 | Proxy 0.73099 | Iter 528 (58.2s)
+  CB D5 S2024 Fold 3: LogLoss 0.23398 | AUC 0.91768 | Proxy 0.73113 | Iter 410 (53.7s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM    Fold 3: LogLoss 0.23783 | AUC 0.91529 | Proxy 0.72628 | Iter 170 (24.6s)
+  XGBoost     Fold 3: LogLoss 0.23712 | AUC 0.91602 | Proxy 0.72730 | Iter 234 (31.3s)
+
+--- Fold 4 / 5 ---
+  CB D6 S  42 Fold 4: LogLoss 0.23325 | AUC 0.91815 | Proxy 0.73205 | Iter 411 (71.5s)
+  CB D6 S 100 Fold 4: LogLoss 0.23381 | AUC 0.91746 | Proxy 0.73121 | Iter 421 (72.0s)
+  CB D6 S2024 Fold 4: LogLoss 0.23402 | AUC 0.91747 | Proxy 0.73100 | Iter 367 (67.3s)
+  CB D5 S  42 Fold 4: LogLoss 0.23369 | AUC 0.91786 | Proxy 0.73149 | Iter 446 (54.0s)
+  CB D5 S 100 Fold 4: LogLoss 0.23349 | AUC 0.91784 | Proxy 0.73168 | Iter 493 (61.1s)
+  CB D5 S2024 Fold 4: LogLoss 0.23346 | AUC 0.91783 | Proxy 0.73171 | Iter 403 (50.2s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM    Fold 4: LogLoss 0.23753 | AUC 0.91591 | Proxy 0.72684 | Iter 171 (24.3s)
+  XGBoost     Fold 4: LogLoss 0.23690 | AUC 0.91719 | Proxy 0.72798 | Iter 245 (32.5s)
+
+--- Fold 5 / 5 ---
+  CB D6 S  42 Fold 5: LogLoss 0.23575 | AUC 0.91616 | Proxy 0.72873 | Iter 455 (78.9s)
+  CB D6 S 100 Fold 5: LogLoss 0.23579 | AUC 0.91597 | Proxy 0.72861 | Iter 513 (85.9s)
+  CB D6 S2024 Fold 5: LogLoss 0.23597 | AUC 0.91591 | Proxy 0.72841 | Iter 361 (66.4s)
+  CB D5 S  42 Fold 5: LogLoss 0.23576 | AUC 0.91616 | Proxy 0.72873 | Iter 376 (47.5s)
+  CB D5 S 100 Fold 5: LogLoss 0.23642 | AUC 0.91564 | Proxy 0.72785 | Iter 466 (59.3s)
+  CB D5 S2024 Fold 5: LogLoss 0.23620 | AUC 0.91599 | Proxy 0.72821 | Iter 401 (53.0s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM    Fold 5: LogLoss 0.24157 | AUC 0.91303 | Proxy 0.72161 | Iter 186 (26.0s)
+  XGBoost     Fold 5: LogLoss 0.24044 | AUC 0.91407 | Proxy 0.72317 | Iter 193 (27.8s)
+
+[3/5] Evaluating Multi-Seed Aggregates & Baseline Ensembles...
+  CatBoost D6 3-Seed   -> LogLoss: 0.23097 | ROC-AUC: 0.91995 | Proxy Score: 0.73507
+  CatBoost D5 3-Seed   -> LogLoss: 0.23124 | ROC-AUC: 0.91991 | Proxy Score: 0.73478
+  LightGBM v11         -> LogLoss: 0.23513 | ROC-AUC: 0.91775 | Proxy Score: 0.73000
+  XGBoost v11          -> LogLoss: 0.23461 | ROC-AUC: 0.91838 | Proxy Score: 0.73077
+
+[4/5] Solving Global Champion Super-Ensemble Optimization...
+
+World Top-3 Super-Ensemble Optimal Weights:
+  v5_cb          : 0.0705 (  7.1%)
+  v9_cb_multi    : 0.2083 ( 20.8%)
+  v10_cb_3seed   : 0.2572 ( 25.7%)
+  v11_cb_d6      : 0.3232 ( 32.3%)
+  v11_cb_d5      : 0.1036 ( 10.4%)
+  v11_lgb        : 0.0372 (  3.7%)
+  v11_xgb        : 0.0000 (  0.0%)
+
+World Top-3 Calibrated Super-Ensemble -> LogLoss: 0.23051 | ROC-AUC: 0.92011 | Proxy Score: 0.73560
+
+[5/5] Exporting Submissions & Provenance Metadata...
+Saved: sub_champion_v11_super_ensemble.csv (Proxy: 0.73560)
+Saved: sub_world_top3_v11_anchor_blend.csv
+
+===========================================================================
+ PIPELINE COMPLETE IN 2276.1s (~37.9 min)
+===========================================================================

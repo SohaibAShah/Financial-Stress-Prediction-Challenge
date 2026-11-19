@@ -1,0 +1,25 @@
+{
+  "created": "2026-10-20T19:39:04",
+  "what": "Master Super-Ensemble combining v3, v4, v5 and Semi-Supervised Pseudo-Labeled Models with Cross-Fitted Platt Calibration",
+  "weights": {
+    "v3_cb": 0.0634,
+    "v4_cb": 0.3478,
+    "v4_lgb": 0.0,
+    "v4_xgb": 0.0,
+    "v5_cb": 0.2909,
+    "pl_cb": 0.2731,
+    "pl_lgb": 0.0248,
+    "pl_xgb": 0.0
+  },
+  "oof_logloss_raw": 0.235,
+  "oof_auc_raw": 0.91709,
+  "oof_logloss_crossfit_calibrated": 0.2347,
+  "oof_auc_crossfit_calibrated": 0.91705,
+  "estimated_leaderboard_score_from_oof": 0.73014,
+  "calibrator_slope": 1.0681,
+  "calibrator_intercept": 0.1038,
+  "file_sha256": "87e73ff3768bf43ab883aa828ba1e15cf784083b467aa08015cfef25c81097fb",
+  "target_mean": 0.15334,
+  "target_min": 0.001651,
+  "target_max": 0.99977
+}

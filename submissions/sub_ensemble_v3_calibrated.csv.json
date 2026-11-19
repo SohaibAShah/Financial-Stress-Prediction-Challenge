@@ -1,0 +1,30 @@
+{
+  "created": "2026-10-20T16:54:00",
+  "script_sha256": "546cd90b142f207ce2f9888255b895d5249205283998536f86aa3828ee4797ba",
+  "features_sha256": "6482fc7f9656ab5f99f64bee055ebe6a4a172b352726df4fa58630be9f25ac65",
+  "train_sha256": "d7b5f10e7f7855644337ad2a8f460f8581596ffc787b0a1e11944bf7ed46f185",
+  "test_sha256": "d77a87cd19d06e364cad49404fdd1f60172d35812e6572ffbaf774e8fc0200a6",
+  "python": "3.11.17",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "n_features": 429,
+  "total_seconds": 648.2,
+  "what": "Calibrated CatBoost + LightGBM + XGBoost Ensemble on Feature Set v3",
+  "weights": {
+    "catboost": 0.7441,
+    "lightgbm": 0.2559,
+    "xgboost": 0.0
+  },
+  "oof_logloss_raw": 0.23618,
+  "oof_auc_raw": 0.91636,
+  "oof_logloss_crossfit_calibrated": 0.23595,
+  "oof_auc_crossfit_calibrated": 0.91633,
+  "estimated_leaderboard_score_from_oof": 0.7286,
+  "calibrator_slope": 1.0579,
+  "calibrator_intercept": 0.0987,
+  "file_sha256": "98ca200abc02cbccccaf22787fd3bc65d159105d19390c40df6e2b22e3465d67",
+  "target_mean": 0.1535,
+  "target_min": 0.00213,
+  "target_max": 0.998325
+}

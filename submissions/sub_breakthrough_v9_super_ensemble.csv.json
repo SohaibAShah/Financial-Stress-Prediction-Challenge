@@ -1,0 +1,29 @@
+{
+  "created": "2026-10-21T16:29:43",
+  "script_sha256": "a6e54c8b71b5bacbae638faa8bc60733602ed68185c1907884fe0a95d2f1f7c3",
+  "features_sha256": "3beabb4e205fcd5603064da7013528b08f0cd13d78a74dc267d798a5dbe21a16",
+  "train_sha256": "d7b5f10e7f7855644337ad2a8f460f8581596ffc787b0a1e11944bf7ed46f185",
+  "test_sha256": "d77a87cd19d06e364cad49404fdd1f60172d35812e6572ffbaf774e8fc0200a6",
+  "python": "3.11.17",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "n_features": 563,
+  "total_seconds": 782.1,
+  "what": "Breakthrough Multi-Generation Super-Ensemble (v4 + v5 + v6 + v7 + v9 Living Expenses) with Cross-Fitted Platt Calibration",
+  "weights": {
+    "v4_cb": 0.0133,
+    "v5_cb": 0.1034,
+    "v6_cb": 0.0,
+    "v7_cb_multi": 0.0312,
+    "v9_cb_multi": 0.8188,
+    "v9_lgb": 0.0333
+  },
+  "oof_logloss_crossfit_calibrated": 0.23076,
+  "oof_auc_crossfit_calibrated": 0.91999,
+  "estimated_leaderboard_score_from_oof": 0.7353,
+  "file_sha256": "ae5a9835b2c858d393fef54b30f09432ba1c9921a1fe4c46e9847009eaf79c81",
+  "target_mean": 0.15315,
+  "target_min": 0.00238,
+  "target_max": 0.999
+}

@@ -1,0 +1,71 @@
+========================================================================
+ 5-FOLD ENSEMBLE PIPELINE (FEATURE SET V6 - REGIME CHANGE) 
+========================================================================
+
+[1/5] Loading Raw Data & Generating Feature Set v6...
+v6 Features computed in 1.7s. Total columns: 523
+Total modeling features: 521
+
+[2/5] Training 5-Fold Models (CatBoost, LightGBM, XGBoost)...
+
+--- Fold 1 / 5 ---
+  CatBoost Fold 1: LogLoss 0.22796 | ROC-AUC 0.92305 | Proxy 0.73934 | Iter 392 (56.4s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 1: LogLoss 0.22986 | ROC-AUC 0.92202 | Proxy 0.73701 | Iter 400 (22.2s)
+  XGBoost  Fold 1: LogLoss 0.23057 | ROC-AUC 0.92168 | Proxy 0.73616 | Iter 313 (28.3s)
+
+--- Fold 2 / 5 ---
+  CatBoost Fold 2: LogLoss 0.23198 | ROC-AUC 0.91974 | Proxy 0.73397 | Iter 449 (62.6s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 2: LogLoss 0.23394 | ROC-AUC 0.91849 | Proxy 0.73149 | Iter 310 (19.2s)
+  XGBoost  Fold 2: LogLoss 0.23479 | ROC-AUC 0.91735 | Proxy 0.73018 | Iter 265 (24.7s)
+
+--- Fold 3 / 5 ---
+  CatBoost Fold 3: LogLoss 0.23617 | ROC-AUC 0.91616 | Proxy 0.72831 | Iter 423 (60.8s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 3: LogLoss 0.23909 | ROC-AUC 0.91381 | Proxy 0.72442 | Iter 358 (20.4s)
+  XGBoost  Fold 3: LogLoss 0.23972 | ROC-AUC 0.91348 | Proxy 0.72366 | Iter 239 (24.1s)
+
+--- Fold 4 / 5 ---
+  CatBoost Fold 4: LogLoss 0.23823 | ROC-AUC 0.91420 | Proxy 0.72545 | Iter 357 (53.7s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 4: LogLoss 0.23942 | ROC-AUC 0.91432 | Proxy 0.72429 | Iter 293 (17.9s)
+  XGBoost  Fold 4: LogLoss 0.23860 | ROC-AUC 0.91494 | Proxy 0.72537 | Iter 250 (23.9s)
+
+--- Fold 5 / 5 ---
+  CatBoost Fold 5: LogLoss 0.23801 | ROC-AUC 0.91441 | Proxy 0.72576 | Iter 380 (60.7s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 5: LogLoss 0.24114 | ROC-AUC 0.91294 | Proxy 0.72201 | Iter 196 (14.6s)
+  XGBoost  Fold 5: LogLoss 0.24085 | ROC-AUC 0.91255 | Proxy 0.72215 | Iter 253 (24.2s)
+
+[3/5] Overall 5-Fold OOF Metrics for Feature Set v6:
+  CatBoost v6     -> LogLoss: 0.23447 | ROC-AUC: 0.91746 | Proxy Score: 0.73054
+  LightGBM v6     -> LogLoss: 0.23669 | ROC-AUC: 0.91620 | Proxy Score: 0.72780
+  XGBoost v6      -> LogLoss: 0.23691 | ROC-AUC: 0.91597 | Proxy Score: 0.72749
+
+v6 Optimal Model Weights: CatBoost=0.793, LightGBM=0.175, XGBoost=0.031
+v6 Raw Blend OOF    -> LogLoss: 0.23432 | ROC-AUC: 0.91768 | Proxy: 0.73078
+v6 Calibrated Blend -> LogLoss: 0.23392 | ROC-AUC: 0.91765 | Proxy Score: 0.73117
+
+[4/5] Computing Multi-Generation Master Blend (v4 + v5 + v6)...
+Master Blend Weights:
+  v4_cb     : 0.1843 ( 18.4%)
+  v5_cb     : 0.1953 ( 19.5%)
+  v6_cb     : 0.5206 ( 52.1%)
+  v6_lgb    : 0.0998 ( 10.0%)
+Master Calibrated Blend -> LogLoss: 0.23333 | ROC-AUC: 0.91815 | Proxy Score: 0.73197
+
+[5/5] Exporting Submissions & Provenance Metadata...
+Saved: sub_ensemble_v6_calibrated.csv
+  Mean: 0.1536 | Proxy Score: 0.73117
+Saved: sub_grand_v456_super_ensemble.csv
+  Mean: 0.1535 | Proxy Score: 0.73197
+
+========================================================================
+ V6 TRAINING COMPLETE IN 522.1s (~8.7 min)
+========================================================================

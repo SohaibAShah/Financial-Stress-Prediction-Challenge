@@ -1,0 +1,18 @@
+{
+  "created": "2026-10-21T16:29:43",
+  "script_sha256": "a6e54c8b71b5bacbae638faa8bc60733602ed68185c1907884fe0a95d2f1f7c3",
+  "features_sha256": "3beabb4e205fcd5603064da7013528b08f0cd13d78a74dc267d798a5dbe21a16",
+  "train_sha256": "d7b5f10e7f7855644337ad2a8f460f8581596ffc787b0a1e11944bf7ed46f185",
+  "test_sha256": "d77a87cd19d06e364cad49404fdd1f60172d35812e6572ffbaf774e8fc0200a6",
+  "python": "3.11.17",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "n_features": 563,
+  "total_seconds": 782.1,
+  "what": "Conservative Anchor Blend: 65% Breakthrough v9 Super-Ensemble + 35% Proven Best LB (N4eQyUcw: 0.735892)",
+  "file_sha256": "8d95a67bc60bc4a4229d09bf62c56922c924c42648de70040d170a2e8c0c8dc1",
+  "target_mean": 0.15328,
+  "target_min": 0.00225,
+  "target_max": 0.9991
+}

@@ -1,0 +1,30 @@
+{
+  "created": "2026-10-21T22:31:25",
+  "script_sha256": "f63576ddd78a0bc697825e10d50c46ac045cb3e8a0dd0ca66e86668dc23191c7",
+  "features_sha256": "e5f81a25ba59cafef58f0f5237b2ab4393f76a65d22813ccc9361ae6dfcdd99a",
+  "train_sha256": "d7b5f10e7f7855644337ad2a8f460f8581596ffc787b0a1e11944bf7ed46f185",
+  "test_sha256": "d77a87cd19d06e364cad49404fdd1f60172d35812e6572ffbaf774e8fc0200a6",
+  "python": "3.11.17",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "n_features": 599,
+  "total_seconds": 2275.9,
+  "what": "World Top-3 Push Super-Ensemble (v5 + v9 + v10 + v11 Dual-Depth CatBoost + LGB + XGB) with Platt Calibration",
+  "weights": {
+    "v5_cb": 0.0705,
+    "v9_cb_multi": 0.2083,
+    "v10_cb_3seed": 0.2572,
+    "v11_cb_d6": 0.3232,
+    "v11_cb_d5": 0.1036,
+    "v11_lgb": 0.0372,
+    "v11_xgb": 0.0
+  },
+  "oof_logloss_crossfit_calibrated": 0.23051,
+  "oof_auc_crossfit_calibrated": 0.92011,
+  "estimated_leaderboard_score_from_oof": 0.7356,
+  "file_sha256": "2df400f321e203848c66e99878c9babf00fb012fd04070cdbf66b99d256ca39d",
+  "target_mean": 0.15325,
+  "target_min": 0.002384,
+  "target_max": 0.998722
+}

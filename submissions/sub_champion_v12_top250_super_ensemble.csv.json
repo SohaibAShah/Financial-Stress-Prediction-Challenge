@@ -1,0 +1,29 @@
+{
+  "created": "2026-10-22T03:03:11",
+  "script_sha256": "6e8c627f6fef9d38465cd7f4224a73adb5fe6fc0712e2ff264cdef204e4136d4",
+  "features_sha256": "cc9a8b84f38ce1e4229bc1895bb27e22a6273e54a1450c3c7f98885e6ef4aac9",
+  "train_sha256": "d7b5f10e7f7855644337ad2a8f460f8581596ffc787b0a1e11944bf7ed46f185",
+  "test_sha256": "d77a87cd19d06e364cad49404fdd1f60172d35812e6572ffbaf774e8fc0200a6",
+  "python": "3.11.17",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "n_features": 250,
+  "total_seconds": 1372.7,
+  "what": "World Breakthrough Super-Ensemble (Top-250 Features, Dual-Depth CB + 3-Seed LGB + 3-Seed XGB) with Platt Calibration",
+  "weights": {
+    "v12_cb_d6": 0.4043,
+    "v12_cb_d5": 0.2064,
+    "v12_lgb": 0.129,
+    "v12_xgb": 0.0527,
+    "v10_cb": 0.1002,
+    "v9_cb": 0.1073
+  },
+  "oof_logloss_crossfit_calibrated": 0.23028,
+  "oof_auc_crossfit_calibrated": 0.92047,
+  "estimated_leaderboard_score_from_oof": 0.73598,
+  "file_sha256": "56a4ba27620c7a1a19041a1e2452bef8c0400dbcecd3c3654e85f7bd9ccb8e8f",
+  "target_mean": 0.1533,
+  "target_min": 0.002417,
+  "target_max": 0.996721
+}

@@ -1,0 +1,28 @@
+{
+  "created": "2026-10-20T20:39:06",
+  "script_sha256": "f4b0001581ce00afc460e889f5c6d26f5769ac635886e299bd0fe1059e3a0aae",
+  "features_sha256": "02dae60d0e835157bb1e3af7f10d4b0ecf8840c948b588d5cc05a44e2bb11a6b",
+  "train_sha256": "d7b5f10e7f7855644337ad2a8f460f8581596ffc787b0a1e11944bf7ed46f185",
+  "test_sha256": "d77a87cd19d06e364cad49404fdd1f60172d35812e6572ffbaf774e8fc0200a6",
+  "python": "3.11.17",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "n_features": 539,
+  "total_seconds": 937.8,
+  "what": "Ultimate Multi-Generation Super-Ensemble (v4 + v5 + v6 + v7 Multi-Seed) with Cross-Fitted Platt Calibration",
+  "weights": {
+    "v4_cb": 0.1057,
+    "v5_cb": 0.1491,
+    "v6_cb": 0.084,
+    "v7_cb_multi": 0.6208,
+    "v7_lgb": 0.0403
+  },
+  "oof_logloss_crossfit_calibrated": 0.23281,
+  "oof_auc_crossfit_calibrated": 0.91843,
+  "estimated_leaderboard_score_from_oof": 0.7326,
+  "file_sha256": "80c32f32f032c4b1503762d9210ee958491104332a367bf76aa688ca4aab6620",
+  "target_mean": 0.15355,
+  "target_min": 0.001917,
+  "target_max": 0.999711
+}

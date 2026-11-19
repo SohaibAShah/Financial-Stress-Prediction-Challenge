@@ -1,0 +1,85 @@
+==========================================================================
+ ULTIMATE MULTI-SEED ENSEMBLE PIPELINE (FEATURE SET V7) 
+ Peak-to-Trough Destruction + Urgent Acceleration + Multi-Seed Averaging
+==========================================================================
+
+[1/5] Loading Raw Data & Generating Feature Set v7...
+v7 Features computed in 1.8s. Total columns: 541
+Total modeling features: 539
+
+[2/5] Training 5-Fold Models with Multi-Seed Diversity...
+
+--- Fold 1 / 5 ---
+  CatBoost (S42)  Fold 1: LogLoss 0.22740 | AUC 0.92276 | Proxy 0.73979 | Iter 802 (107.7s)
+  CatBoost (S100) Fold 1: LogLoss 0.22718 | AUC 0.92331 | Proxy 0.74023 | Iter 544 (79.9s)
+  >> CatBoost 2-Seed Blend Fold 1: LogLoss 0.22668 | AUC 0.92352 | Proxy 0.74082
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM        Fold 1: LogLoss 0.22826 | AUC 0.92308 | Proxy 0.73906 | Iter 501 (25.7s)
+  XGBoost         Fold 1: LogLoss 0.22897 | AUC 0.92293 | Proxy 0.73828 | Iter 327 (34.0s)
+
+--- Fold 2 / 5 ---
+  CatBoost (S42)  Fold 2: LogLoss 0.23165 | AUC 0.91995 | Proxy 0.73439 | Iter 496 (74.0s)
+  CatBoost (S100) Fold 2: LogLoss 0.23136 | AUC 0.91982 | Proxy 0.73462 | Iter 528 (76.4s)
+  >> CatBoost 2-Seed Blend Fold 2: LogLoss 0.23111 | AUC 0.92017 | Proxy 0.73501
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM        Fold 2: LogLoss 0.23375 | AUC 0.91863 | Proxy 0.73174 | Iter 286 (17.5s)
+  XGBoost         Fold 2: LogLoss 0.23413 | AUC 0.91761 | Proxy 0.73094 | Iter 283 (26.6s)
+
+--- Fold 3 / 5 ---
+  CatBoost (S42)  Fold 3: LogLoss 0.23637 | AUC 0.91585 | Proxy 0.72798 | Iter 412 (63.1s)
+  CatBoost (S100) Fold 3: LogLoss 0.23626 | AUC 0.91581 | Proxy 0.72808 | Iter 483 (71.4s)
+  >> CatBoost 2-Seed Blend Fold 3: LogLoss 0.23591 | AUC 0.91614 | Proxy 0.72856
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM        Fold 3: LogLoss 0.23917 | AUC 0.91402 | Proxy 0.72443 | Iter 327 (18.8s)
+  XGBoost         Fold 3: LogLoss 0.23974 | AUC 0.91335 | Proxy 0.72359 | Iter 275 (24.8s)
+
+--- Fold 4 / 5 ---
+  CatBoost (S42)  Fold 4: LogLoss 0.23675 | AUC 0.91524 | Proxy 0.72736 | Iter 415 (63.5s)
+  CatBoost (S100) Fold 4: LogLoss 0.23708 | AUC 0.91539 | Proxy 0.72708 | Iter 297 (48.8s)
+  >> CatBoost 2-Seed Blend Fold 4: LogLoss 0.23654 | AUC 0.91561 | Proxy 0.72772
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM        Fold 4: LogLoss 0.23831 | AUC 0.91567 | Proxy 0.72595 | Iter 224 (14.3s)
+  XGBoost         Fold 4: LogLoss 0.23794 | AUC 0.91543 | Proxy 0.72624 | Iter 257 (23.8s)
+
+--- Fold 5 / 5 ---
+  CatBoost (S42)  Fold 5: LogLoss 0.23821 | AUC 0.91418 | Proxy 0.72546 | Iter 323 (51.6s)
+  CatBoost (S100) Fold 5: LogLoss 0.23770 | AUC 0.91432 | Proxy 0.72603 | Iter 414 (64.3s)
+  >> CatBoost 2-Seed Blend Fold 5: LogLoss 0.23762 | AUC 0.91451 | Proxy 0.72619
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM        Fold 5: LogLoss 0.24200 | AUC 0.91146 | Proxy 0.72055 | Iter 277 (17.0s)
+  XGBoost         Fold 5: LogLoss 0.24214 | AUC 0.91153 | Proxy 0.72043 | Iter 280 (25.4s)
+
+[3/5] Overall 5-Fold OOF Metrics for Feature Set v7:
+  CatBoost S42     -> LogLoss: 0.23408 | ROC-AUC: 0.91757 | Proxy Score: 0.73098
+  CatBoost S100    -> LogLoss: 0.23392 | ROC-AUC: 0.91766 | Proxy Score: 0.73118
+  CatBoost 2-Seed  -> LogLoss: 0.23357 | ROC-AUC: 0.91796 | Proxy Score: 0.73165
+  LightGBM v7      -> LogLoss: 0.23630 | ROC-AUC: 0.91652 | Proxy Score: 0.72833
+  XGBoost v7       -> LogLoss: 0.23659 | ROC-AUC: 0.91611 | Proxy Score: 0.72787
+
+v7 Calibrated Standalone -> LogLoss: 0.23322 | ROC-AUC: 0.91801 | Proxy Score: 0.73203
+
+[4/5] Solving Global Master Super-Ensemble Optimization...
+
+Master Super-Ensemble Optimal Weights:
+  v4_cb          : 0.1057 ( 10.6%)
+  v5_cb          : 0.1491 ( 14.9%)
+  v6_cb          : 0.0840 (  8.4%)
+  v7_cb_multi    : 0.6208 ( 62.1%)
+  v7_lgb         : 0.0403 (  4.0%)
+
+Master Calibrated Super-Ensemble -> LogLoss: 0.23281 | ROC-AUC: 0.91843 | Proxy Score: 0.73260
+
+[5/5] Exporting Submissions & Provenance Metadata...
+Saved: sub_ensemble_v7_calibrated.csv
+  Mean: 0.1536 | Proxy Score: 0.73203
+Saved: sub_ultimate_v7_multiseed_super_ensemble.csv
+  Mean: 0.1535 | Proxy Score: 0.73260
+
+==========================================================================
+ ULTIMATE PIPELINE COMPLETE IN 937.9s (~15.6 min)
+==========================================================================

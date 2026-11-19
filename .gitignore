@@ -8,3 +8,8 @@ catboost_info/
 *:Zone.Identifier
 # large artefacts
 /models/
+
+models/
+*.zip
+*.npz
+data\processed\top250_data.npz

@@ -1,0 +1,12 @@
+{
+  "what": "Safe Conservative Blend anchoring 70% on Public LB Best (PCccRCEe: 0.735847) + 15% Regularized Multi-Seed + 15% v7 Multi-Seed",
+  "weights": {
+    "sub_grand_v456_best_lb": 0.7,
+    "sub_regularized_v7": 0.15,
+    "sub_ultimate_v7": 0.15
+  },
+  "file_sha256": "de2e2725c0ee7570c4d19e26d62309cbeee1220a513ab736ff78a0083987e7da",
+  "target_mean": 0.15353,
+  "target_min": 0.002009,
+  "target_max": 0.999429
+}

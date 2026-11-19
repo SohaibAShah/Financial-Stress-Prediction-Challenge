@@ -1,0 +1,30 @@
+{
+  "created": "2026-10-20T19:16:55",
+  "script_sha256": "8d1509a4b49bd5916decf16feb0634e2eef0ab24904668ad2edbb21cfd9ba9f0",
+  "features_sha256": "d7c39e4932a683adcd5a81761ab628e562a40f072acd893d7cd037098d09dbe1",
+  "train_sha256": "d7b5f10e7f7855644337ad2a8f460f8581596ffc787b0a1e11944bf7ed46f185",
+  "test_sha256": "d77a87cd19d06e364cad49404fdd1f60172d35812e6572ffbaf774e8fc0200a6",
+  "python": "3.11.17",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "n_features": 480,
+  "total_seconds": 609.9,
+  "what": "Grand Calibrated Multi-Generation Ensemble across Feature Sets v3, v4, and v5 with Multi-Seed Diversity",
+  "weights": {
+    "v3": 0.1268,
+    "v4": 0.478,
+    "v5": 0.3952
+  },
+  "oof_logloss_raw": 0.23514,
+  "oof_auc_raw": 0.9172,
+  "oof_logloss_crossfit_calibrated": 0.23476,
+  "oof_auc_crossfit_calibrated": 0.91717,
+  "estimated_leaderboard_score_from_oof": 0.73013,
+  "calibrator_slope": 1.0738,
+  "calibrator_intercept": 0.1136,
+  "file_sha256": "84ec5403481b8f9ac700720512c5f3ffa20b2ce773c841a2c563dab97f609b02",
+  "target_mean": 0.15332,
+  "target_min": 0.001845,
+  "target_max": 0.998874
+}

@@ -1,0 +1,15 @@
+features (40000, 250) in 10s
+  cb_d5 fold 1: iters so far median 357 (202s)
+  cb_d5 fold 2: iters so far median 446 (476s)
+  cb_d5 fold 3: iters so far median 426 (729s)
+  cb_d5 fold 4: iters so far median 446 (994s)
+  cb_d5 fold 5: iters so far median 426 (1219s)
+cb_d5: honest OOF LL 0.23079 AUC 0.92021 score 0.73535; refit iterations 490
+cb_d5: refit done, test mean 0.1527 (1643s)
+  cb_d6 fold 1: iters so far median 336 (1875s)
+  cb_d6 fold 2: iters so far median 330 (2143s)
+  cb_d6 fold 3: iters so far median 342 (2345s)
+  cb_d6 fold 4: iters so far median 346 (2572s)
+  cb_d6 fold 5: iters so far median 356 (2762s)
+cb_d6: honest OOF LL 0.23102 AUC 0.92003 score 0.73505; refit iterations 409
+cb_d6: refit done, test mean 0.1526 (3067s)

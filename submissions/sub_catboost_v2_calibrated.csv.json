@@ -1,0 +1,23 @@
+{
+  "created": "2026-10-20T16:34:12",
+  "script_sha256": "d83cb18da60862840a3fec27e743f6f8586a3506c2e5f3cc3e17dbb43b8fbf19",
+  "features_sha256": "297fdf4397a2d14d28c7dd313dd7477db6cd52e85d09b5b1759a32427eef3dd0",
+  "train_sha256": "d7b5f10e7f7855644337ad2a8f460f8581596ffc787b0a1e11944bf7ed46f185",
+  "test_sha256": "d77a87cd19d06e364cad49404fdd1f60172d35812e6572ffbaf774e8fc0200a6",
+  "python": "3.11.17",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "n_features": 332,
+  "total_seconds": 1343.2,
+  "what": "Calibrated CatBoost Single Model on Feature Set v2",
+  "oof_logloss_crossfit_calibrated": 0.24389,
+  "oof_auc_crossfit_calibrated": 0.91037,
+  "estimated_leaderboard_score_from_oof": 0.71821,
+  "calibrator_slope": 1.0641,
+  "calibrator_intercept": 0.111,
+  "file_sha256": "32fb0890d1525e7d2615db612df0f8ec5be5b2ff2c2be1e8f38871cd781931db",
+  "target_mean": 0.15315,
+  "target_min": 0.002143,
+  "target_max": 0.999784
+}

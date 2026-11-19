@@ -1,0 +1,79 @@
+==========================================================================
+ BREAKTHROUGH PIPELINE (FEATURE SET V9 - LIVING EXPENSES) 
+ Committed Expense Burden + P2P Safety Net Depletion + Regularized Trees
+==========================================================================
+
+[1/5] Loading Raw Data & Generating Feature Set v9...
+Features computed in 1.9s. Total columns: 565
+Total modeling features: 563
+
+[2/5] Training 5-Fold Stratified CV Models on Feature Set v9...
+
+--- Fold 1 / 5 ---
+  CatBoost (S42)  Fold 1: LogLoss 0.22409 | AUC 0.92587 | Proxy 0.74438 | Iter 660 (72.1s)
+  CatBoost (S100) Fold 1: LogLoss 0.22421 | AUC 0.92611 | Proxy 0.74435 | Iter 527 (61.1s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM        Fold 1: LogLoss 0.22665 | AUC 0.92391 | Proxy 0.74101 | Iter 500 (27.7s)
+  XGBoost         Fold 1: LogLoss 0.22634 | AUC 0.92511 | Proxy 0.74180 | Iter 242 (28.1s)
+
+--- Fold 2 / 5 ---
+  CatBoost (S42)  Fold 2: LogLoss 0.22919 | AUC 0.92178 | Proxy 0.73760 | Iter 518 (59.5s)
+  CatBoost (S100) Fold 2: LogLoss 0.22948 | AUC 0.92159 | Proxy 0.73722 | Iter 566 (63.0s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM        Fold 2: LogLoss 0.23134 | AUC 0.92025 | Proxy 0.73481 | Iter 219 (17.1s)
+  XGBoost         Fold 2: LogLoss 0.23060 | AUC 0.92063 | Proxy 0.73571 | Iter 214 (24.7s)
+
+--- Fold 3 / 5 ---
+  CatBoost (S42)  Fold 3: LogLoss 0.23355 | AUC 0.91804 | Proxy 0.73171 | Iter 569 (64.5s)
+  CatBoost (S100) Fold 3: LogLoss 0.23391 | AUC 0.91785 | Proxy 0.73127 | Iter 555 (61.5s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM        Fold 3: LogLoss 0.23705 | AUC 0.91591 | Proxy 0.72732 | Iter 284 (19.7s)
+  XGBoost         Fold 3: LogLoss 0.23733 | AUC 0.91563 | Proxy 0.72693 | Iter 209 (24.3s)
+
+--- Fold 4 / 5 ---
+  CatBoost (S42)  Fold 4: LogLoss 0.23399 | AUC 0.91758 | Proxy 0.73108 | Iter 446 (48.2s)
+  CatBoost (S100) Fold 4: LogLoss 0.23398 | AUC 0.91756 | Proxy 0.73108 | Iter 404 (44.3s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM        Fold 4: LogLoss 0.23549 | AUC 0.91742 | Proxy 0.72950 | Iter 224 (14.7s)
+  XGBoost         Fold 4: LogLoss 0.23509 | AUC 0.91781 | Proxy 0.73006 | Iter 219 (21.4s)
+
+--- Fold 5 / 5 ---
+  CatBoost (S42)  Fold 5: LogLoss 0.23652 | AUC 0.91567 | Proxy 0.72776 | Iter 387 (42.4s)
+  CatBoost (S100) Fold 5: LogLoss 0.23617 | AUC 0.91568 | Proxy 0.72812 | Iter 393 (43.3s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM        Fold 5: LogLoss 0.23949 | AUC 0.91427 | Proxy 0.72421 | Iter 220 (14.4s)
+  XGBoost         Fold 5: LogLoss 0.24094 | AUC 0.91332 | Proxy 0.72236 | Iter 164 (18.9s)
+
+[3/5] Overall 5-Fold OOF Metrics for Feature Set v9:
+  CatBoost S42     -> LogLoss: 0.23147 | ROC-AUC: 0.91973 | Proxy Score: 0.73448
+  CatBoost S100    -> LogLoss: 0.23155 | ROC-AUC: 0.91969 | Proxy Score: 0.73438
+  CatBoost 2-Seed  -> LogLoss: 0.23131 | ROC-AUC: 0.91987 | Proxy Score: 0.73470
+  LightGBM v9      -> LogLoss: 0.23400 | ROC-AUC: 0.91829 | Proxy Score: 0.73135
+  XGBoost v9       -> LogLoss: 0.23406 | ROC-AUC: 0.91842 | Proxy Score: 0.73134
+
+v9 Calibrated Standalone -> LogLoss: 0.23095 | ROC-AUC: 0.91988 | Proxy Score: 0.73506
+
+[4/5] Solving Global Breakthrough Super-Ensemble Optimization...
+
+Breakthrough Super-Ensemble Optimal Weights:
+  v4_cb          : 0.0133 (  1.3%)
+  v5_cb          : 0.1034 ( 10.3%)
+  v6_cb          : 0.0000 (  0.0%)
+  v7_cb_multi    : 0.0312 (  3.1%)
+  v9_cb_multi    : 0.8188 ( 81.9%)
+  v9_lgb         : 0.0333 (  3.3%)
+
+Breakthrough Calibrated Super-Ensemble -> LogLoss: 0.23076 | ROC-AUC: 0.91999 | Proxy Score: 0.73530
+
+[5/5] Exporting Submissions & Provenance Metadata...
+Saved: sub_breakthrough_v9_super_ensemble.csv (Proxy: 0.73530)
+Saved: sub_champion_v9_conservative_anchor.csv
+
+==========================================================================
+ PIPELINE COMPLETE IN 782.3s (~13.0 min)
+==========================================================================

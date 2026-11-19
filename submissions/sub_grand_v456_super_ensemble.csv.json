@@ -1,0 +1,27 @@
+{
+  "created": "2026-10-20T19:58:13",
+  "script_sha256": "5d65db707e86c7041b6ee84373ce3278eff1a07fb09e81fa2186536895013ef4",
+  "features_sha256": "1259ebc3e2011b90c3847b17d2da89e2c4644178e272ea6078ba1108aa19abaf",
+  "train_sha256": "d7b5f10e7f7855644337ad2a8f460f8581596ffc787b0a1e11944bf7ed46f185",
+  "test_sha256": "d77a87cd19d06e364cad49404fdd1f60172d35812e6572ffbaf774e8fc0200a6",
+  "python": "3.11.17",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "n_features": 521,
+  "total_seconds": 522.0,
+  "what": "Grand Super-Ensemble combining v4, v5, and v6 (Regime Change) with Cross-Fitted Platt Calibration",
+  "weights": {
+    "v4_cb": 0.1843,
+    "v5_cb": 0.1953,
+    "v6_cb": 0.5206,
+    "v6_lgb": 0.0998
+  },
+  "oof_logloss_crossfit_calibrated": 0.23333,
+  "oof_auc_crossfit_calibrated": 0.91815,
+  "estimated_leaderboard_score_from_oof": 0.73197,
+  "file_sha256": "80e084a05b11bf32eac07f57675f6e0dfb61b2b971d6138d47f7f046640f750b",
+  "target_mean": 0.15352,
+  "target_min": 0.001922,
+  "target_max": 0.999386
+}

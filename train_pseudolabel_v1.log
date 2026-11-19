@@ -1,0 +1,68 @@
+========================================================================
+ SEMI-SUPERVISED PSEUDO-LABELING PIPELINE (FEATURE SET V5) 
+ Expanding Training Manifold with High-Confidence Test Samples
+========================================================================
+
+[1/5] Loading Raw Data & Best Ensemble Predictions...
+Total test rows      : 30,000
+Confident Negatives  (p < 0.005): 2,165 (7.2%)
+Confident Positives  (p > 0.950): 707 (2.4%)
+Total Pseudo-labeled samples    : 2,872 (9.6%)
+Expanded Training Pool: 40,000 true train + 2872 pseudo-test = 42,872 rows
+
+[2/5] Generating Feature Set v5 for Expanded Corpus...
+v5 Features computed in 5.0s. Total columns: 482
+
+[3/5] Training 5-Fold Models on Pseudo-Labeled Corpus...
+
+--- Fold 1 / 5 ---
+  CatBoost (PL) Fold 1: LogLoss 0.22898 | ROC-AUC 0.92217 | Proxy 0.73797 | Iter 592 (109.9s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM (PL) Fold 1: LogLoss 0.23119 | ROC-AUC 0.92089 | Proxy 0.73522 | Iter 327 (54.5s)
+  XGBoost  (PL) Fold 1: LogLoss 0.23314 | ROC-AUC 0.91904 | Proxy 0.73252 | Iter 477 (73.5s)
+
+--- Fold 2 / 5 ---
+  CatBoost (PL) Fold 2: LogLoss 0.23305 | ROC-AUC 0.91849 | Proxy 0.73239 | Iter 517 (96.1s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM (PL) Fold 2: LogLoss 0.23685 | ROC-AUC 0.91571 | Proxy 0.72745 | Iter 247 (19.7s)
+  XGBoost  (PL) Fold 2: LogLoss 0.23753 | ROC-AUC 0.91493 | Proxy 0.72644 | Iter 303 (35.7s)
+
+--- Fold 3 / 5 ---
+  CatBoost (PL) Fold 3: LogLoss 0.23693 | ROC-AUC 0.91532 | Proxy 0.72721 | Iter 463 (74.1s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM (PL) Fold 3: LogLoss 0.23895 | ROC-AUC 0.91421 | Proxy 0.72472 | Iter 361 (28.4s)
+  XGBoost  (PL) Fold 3: LogLoss 0.24071 | ROC-AUC 0.91256 | Proxy 0.72230 | Iter 269 (34.3s)
+
+--- Fold 4 / 5 ---
+  CatBoost (PL) Fold 4: LogLoss 0.24047 | ROC-AUC 0.91238 | Proxy 0.72246 | Iter 502 (74.5s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM (PL) Fold 4: LogLoss 0.24053 | ROC-AUC 0.91355 | Proxy 0.72287 | Iter 276 (22.4s)
+  XGBoost  (PL) Fold 4: LogLoss 0.24419 | ROC-AUC 0.91034 | Proxy 0.71789 | Iter 255 (31.1s)
+
+--- Fold 5 / 5 ---
+  CatBoost (PL) Fold 5: LogLoss 0.24001 | ROC-AUC 0.91230 | Proxy 0.72290 | Iter 471 (62.0s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM (PL) Fold 5: LogLoss 0.24324 | ROC-AUC 0.91036 | Proxy 0.71886 | Iter 291 (17.7s)
+  XGBoost  (PL) Fold 5: LogLoss 0.24471 | ROC-AUC 0.90788 | Proxy 0.71638 | Iter 325 (28.5s)
+
+[4/5] Overall 5-Fold OOF Metrics on True Ground Truth Validation:
+  CatBoost PL     -> LogLoss: 0.23589 | ROC-AUC: 0.91610 | Proxy Score: 0.72857
+  LightGBM PL     -> LogLoss: 0.23815 | ROC-AUC: 0.91486 | Proxy Score: 0.72579
+  XGBoost PL      -> LogLoss: 0.24006 | ROC-AUC: 0.91296 | Proxy Score: 0.72311
+PL Optimal Model Weights: CatBoost=0.794, LightGBM=0.206, XGBoost=0.000
+PL Raw Blend OOF    -> LogLoss: 0.23571 | ROC-AUC: 0.91637 | Proxy: 0.72885
+PL Calibrated Blend -> LogLoss: 0.23553 | ROC-AUC: 0.91634 | Proxy Score: 0.72902
+Platt Calibrator    -> Slope: 1.0537, Intercept: 0.0836
+
+[5/5] Exporting Submissions & Provenance Records...
+Saved: sub_pseudolabel_v1_calibrated.csv
+  Mean: 0.1533 | Min: 0.00182 | Max: 0.99922 | Estimated Score: 0.72902
+
+========================================================================
+ PSEUDO-LABELING PIPELINE COMPLETE IN 777.0s (~13.0 min)
+========================================================================

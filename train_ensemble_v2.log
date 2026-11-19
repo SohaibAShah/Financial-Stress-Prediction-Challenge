@@ -1,0 +1,66 @@
+========================================================================
+ MASTER MULTI-MODEL PIPELINE ON FEATURE SET V2 
+ Models: CatBoost + LightGBM + XGBoost (5-Fold Stratified CV)
+========================================================================
+
+[1/5] Loading Data & Generating Feature Set v2...
+v2 Features generated in 0.7s. Total columns: 334
+
+[2/5] Training 5-Fold Models...
+
+--- Fold 1 / 5 ---
+  CatBoost Fold 1: LogLoss 0.23672 | ROC-AUC 0.91624 | Iter 887 (144.9s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 1: LogLoss 0.23820 | ROC-AUC 0.91653 | Iter 544 (178.0s)
+  XGBoost  Fold 1: LogLoss 0.24605 | ROC-AUC 0.90901 | Iter 515 (158.3s)
+
+--- Fold 2 / 5 ---
+  CatBoost Fold 2: LogLoss 0.24081 | ROC-AUC 0.91345 | Iter 728 (169.8s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 2: LogLoss 0.24059 | ROC-AUC 0.91359 | Iter 495 (48.3s)
+  XGBoost  Fold 2: LogLoss 0.24655 | ROC-AUC 0.90767 | Iter 485 (61.9s)
+
+--- Fold 3 / 5 ---
+  CatBoost Fold 3: LogLoss 0.24453 | ROC-AUC 0.91073 | Iter 687 (158.2s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 3: LogLoss 0.24508 | ROC-AUC 0.91043 | Iter 465 (84.9s)
+  XGBoost  Fold 3: LogLoss 0.25226 | ROC-AUC 0.90411 | Iter 485 (90.4s)
+
+--- Fold 4 / 5 ---
+  CatBoost Fold 4: LogLoss 0.24760 | ROC-AUC 0.90736 | Iter 615 (78.8s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 4: LogLoss 0.24704 | ROC-AUC 0.90932 | Iter 409 (24.5s)
+  XGBoost  Fold 4: LogLoss 0.25508 | ROC-AUC 0.90195 | Iter 351 (23.6s)
+
+--- Fold 5 / 5 ---
+  CatBoost Fold 5: LogLoss 0.25137 | ROC-AUC 0.90415 | Iter 559 (68.4s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 5: LogLoss 0.25086 | ROC-AUC 0.90485 | Iter 429 (19.6s)
+  XGBoost  Fold 5: LogLoss 0.25803 | ROC-AUC 0.89787 | Iter 424 (27.5s)
+
+[3/5] Overall 5-Fold Individual Model Performance:
+  CatBoost   -> LogLoss: 0.24420 | ROC-AUC: 0.91040 | Proxy Score: 0.71790
+  LightGBM   -> LogLoss: 0.24436 | ROC-AUC: 0.91094 | Proxy Score: 0.71797
+  XGBoost    -> LogLoss: 0.25160 | ROC-AUC: 0.90408 | Proxy Score: 0.70792
+
+[4/5] Finding Optimal Blend Weights & Calibrating...
+Optimal Weights: CatBoost=0.514, LightGBM=0.486, XGBoost=0.000
+Raw Blend OOF      -> LogLoss: 0.24277 | ROC-AUC: 0.91202 | Proxy Score: 0.71999
+Calibrated Blend   -> LogLoss: 0.24224 | ROC-AUC: 0.91199 | Proxy Score: 0.72052
+Platt Calibrator   -> Slope: 1.0811, Intercept: 0.1376
+Calibrated CatBoost -> LogLoss: 0.24389 | ROC-AUC: 0.91037 | Proxy Score: 0.71821
+
+[5/5] Generating Submissions & Provenance Records...
+Saved: sub_ensemble_v2_calibrated.csv
+  Mean: 0.1533 | Min: 0.00219 | Max: 0.99897 | Estimated Score: 0.72052
+Saved: sub_catboost_v2_calibrated.csv
+  Mean: 0.1531 | Min: 0.00214 | Max: 0.99978 | Estimated Score: 0.71821
+
+========================================================================
+ PIPELINE COMPLETE IN 1343.3s (~22.4 min)
+========================================================================

@@ -1,0 +1,28 @@
+{
+  "created": "2026-10-21T11:49:45",
+  "script_sha256": "c0068087f4fa7de74c2e34b1c885b2d5f85b4e7fc98636c8cd5e04de3e2f5d25",
+  "features_sha256": "02dae60d0e835157bb1e3af7f10d4b0ecf8840c948b588d5cc05a44e2bb11a6b",
+  "train_sha256": "d7b5f10e7f7855644337ad2a8f460f8581596ffc787b0a1e11944bf7ed46f185",
+  "test_sha256": "d77a87cd19d06e364cad49404fdd1f60172d35812e6572ffbaf774e8fc0200a6",
+  "python": "3.11.17",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "n_features": 539,
+  "total_seconds": 1170.0,
+  "what": "Grand Master Super-Ensemble (v4 + v5 + v6 + v7 Depth-6 + v7 Depth-5 Regularized 3-Seed) with Cross-Fitted Platt Calibration",
+  "weights": {
+    "v4_cb": 0.1054,
+    "v5_cb": 0.146,
+    "v6_cb": 0.0671,
+    "v7_cb_d6": 0.5806,
+    "v7_cb_d5_reg": 0.0656,
+    "v7_lgb": 0.0352
+  },
+  "oof_logloss_crossfit_calibrated": 0.2328,
+  "oof_auc_crossfit_calibrated": 0.91844,
+  "estimated_leaderboard_score_from_oof": 0.73262,
+  "file_sha256": "2323d2c1e511ff001d626cfe592b26f4999ea10ac522bf9e152b417bcb01ea54",
+  "target_mean": 0.15354,
+  "target_min": 0.001942,
+  "target_max": 0.999731
+}

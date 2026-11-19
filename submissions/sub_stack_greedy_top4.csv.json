@@ -1,0 +1,22 @@
+{
+  "created": "2026-10-26T18:14:13",
+  "script_sha256": "62fe44866b4ef5ab5fa27adbba93fb008486d193917ecad2a4d0c9d63dece210",
+  "members": [
+    "v24_te_catboost",
+    "v19_cb_multicat_3seed",
+    "oof_v12/lgb",
+    "oof_v11/xgb"
+  ],
+  "weights": {
+    "v24_te_catboost": 0.5161,
+    "v19_cb_multicat_3seed": 0.5033,
+    "oof_v12/lgb": 0.3132,
+    "oof_v11/xgb": -0.2822
+  },
+  "intercept": 0.07289007610827097,
+  "cv_score": 0.7367922083091549,
+  "cv_logloss": 0.22963902453786578,
+  "cv_auc": 0.9209024313725489,
+  "test_mean": 0.15339687958417575,
+  "file_sha256": "fb74248b77ea482da123bf4a632311245f98f330708efa3532c97a27fe4d8bc4"
+}

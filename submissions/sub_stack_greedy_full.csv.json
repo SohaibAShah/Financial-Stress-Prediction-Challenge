@@ -1,0 +1,34 @@
+{
+  "created": "2026-10-26T18:09:40",
+  "script_sha256": "62fe44866b4ef5ab5fa27adbba93fb008486d193917ecad2a4d0c9d63dece210",
+  "members": [
+    "v24_te_catboost",
+    "v19_cb_multicat_3seed",
+    "oof_v12/lgb",
+    "oof_v11/xgb",
+    "oof_v9/lgb",
+    "v24_te_lgb",
+    "oof_v5/cb",
+    "oof_v4/lgb",
+    "oof_v4/cb",
+    "oof_v2/xgb"
+  ],
+  "weights": {
+    "v24_te_catboost": 0.4241,
+    "v19_cb_multicat_3seed": 0.4671,
+    "oof_v12/lgb": 0.27,
+    "oof_v11/xgb": -0.285,
+    "oof_v9/lgb": -0.1309,
+    "v24_te_lgb": 0.2347,
+    "oof_v5/cb": 0.1507,
+    "oof_v4/lgb": -0.1743,
+    "oof_v4/cb": 0.1556,
+    "oof_v2/xgb": -0.0646
+  },
+  "intercept": 0.06795550869683194,
+  "cv_score": 0.7370805042051409,
+  "cv_logloss": 0.22943675582990192,
+  "cv_auc": 0.92111325,
+  "test_mean": 0.15339468134161302,
+  "file_sha256": "af5de81d5314206cc530f1a799423269a1b79fc5a0fc755cceb655a138808e83"
+}

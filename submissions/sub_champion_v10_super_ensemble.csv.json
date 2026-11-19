@@ -1,0 +1,28 @@
+{
+  "created": "2026-10-21T19:56:49",
+  "script_sha256": "fb1a275bae32b0ba7d0544f6b24ac2aafd7bb4d047fa2d5ed8f01a48e2330b8f",
+  "features_sha256": "4d52b23e25c6a11ff338817577da607203bc11a9ca145d822e82c10464a14d23",
+  "train_sha256": "d7b5f10e7f7855644337ad2a8f460f8581596ffc787b0a1e11944bf7ed46f185",
+  "test_sha256": "d77a87cd19d06e364cad49404fdd1f60172d35812e6572ffbaf774e8fc0200a6",
+  "python": "3.11.17",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "n_features": 572,
+  "total_seconds": 1026.9,
+  "what": "World #1 Push Super-Ensemble (v5 + v7 + v9 + v10 3-Seed) with Cross-Fitted Platt Calibration",
+  "weights": {
+    "v5_cb": 0.0944,
+    "v7_cb_multi": 0.013,
+    "v9_cb_multi": 0.3948,
+    "v10_cb_3seed": 0.4395,
+    "v10_lgb": 0.0584
+  },
+  "oof_logloss_crossfit_calibrated": 0.2306,
+  "oof_auc_crossfit_calibrated": 0.92011,
+  "estimated_leaderboard_score_from_oof": 0.7355,
+  "file_sha256": "1f6245d41f9a06e153c5179302558d1ac51193f995b45341e32e7395376f012c",
+  "target_mean": 0.15321,
+  "target_min": 0.002417,
+  "target_max": 0.99877
+}

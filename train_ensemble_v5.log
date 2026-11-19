@@ -1,0 +1,64 @@
+========================================================================
+ MASTER MULTI-MODEL PIPELINE ON FEATURE SET V5 & GRAND ENSEMBLE 
+ Models: CatBoost + LightGBM + XGBoost (5-Fold Stratified CV, Seed 100)
+========================================================================
+
+[1/5] Loading Data & Generating Feature Set v5...
+v5 Features generated in 1.5s. Total columns: 482
+
+[2/5] Training 5-Fold Models on Feature Set v5 (Seed 100)...
+
+--- Fold 1 / 5 ---
+  CatBoost Fold 1: LogLoss 0.23354 | ROC-AUC 0.91844 | Proxy 0.73187 | Iter 539 (76.4s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 1: LogLoss 0.23565 | ROC-AUC 0.91686 | Proxy 0.72911 | Iter 378 (24.2s)
+  XGBoost  Fold 1: LogLoss 0.23767 | ROC-AUC 0.91485 | Proxy 0.72628 | Iter 344 (35.0s)
+
+--- Fold 2 / 5 ---
+  CatBoost Fold 2: LogLoss 0.23569 | ROC-AUC 0.91813 | Proxy 0.72958 | Iter 567 (80.6s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 2: LogLoss 0.23779 | ROC-AUC 0.91597 | Proxy 0.72660 | Iter 402 (28.7s)
+  XGBoost  Fold 2: LogLoss 0.23953 | ROC-AUC 0.91497 | Proxy 0.72445 | Iter 281 (29.9s)
+
+--- Fold 3 / 5 ---
+  CatBoost Fold 3: LogLoss 0.23725 | ROC-AUC 0.91438 | Proxy 0.72651 | Iter 493 (66.5s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 3: LogLoss 0.23914 | ROC-AUC 0.91400 | Proxy 0.72445 | Iter 343 (20.7s)
+  XGBoost  Fold 3: LogLoss 0.24216 | ROC-AUC 0.91109 | Proxy 0.72024 | Iter 276 (24.6s)
+
+--- Fold 4 / 5 ---
+  CatBoost Fold 4: LogLoss 0.23981 | ROC-AUC 0.91248 | Proxy 0.72317 | Iter 453 (61.6s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 4: LogLoss 0.24135 | ROC-AUC 0.91156 | Proxy 0.72125 | Iter 369 (20.6s)
+  XGBoost  Fold 4: LogLoss 0.24407 | ROC-AUC 0.90937 | Proxy 0.71762 | Iter 284 (25.7s)
+
+--- Fold 5 / 5 ---
+  CatBoost Fold 5: LogLoss 0.23542 | ROC-AUC 0.91747 | Proxy 0.72959 | Iter 430 (59.4s)
+/home/syed/PhD/Zindigi_Financial_Stress/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  LightGBM Fold 5: LogLoss 0.23811 | ROC-AUC 0.91609 | Proxy 0.72632 | Iter 324 (18.2s)
+  XGBoost  Fold 5: LogLoss 0.24045 | ROC-AUC 0.91427 | Proxy 0.72323 | Iter 368 (29.5s)
+
+[3/5] Overall 5-Fold Individual Model Performance on Feature Set v5:
+  CatBoost   -> LogLoss: 0.23634 | ROC-AUC: 0.91614 | Proxy Score: 0.72813
+  LightGBM   -> LogLoss: 0.23841 | ROC-AUC: 0.91488 | Proxy Score: 0.72554
+  XGBoost    -> LogLoss: 0.24078 | ROC-AUC: 0.91288 | Proxy Score: 0.72235
+
+[4/5] Multi-Generation Ensembling & Variance Reduction...
+v5 Optimal Model Weights: CatBoost=0.745, LightGBM=0.255, XGBoost=0.000
+Grand Ensemble Weights: v3=0.127, v4=0.478, v5=0.395
+Grand Raw Blend OOF -> LogLoss: 0.23514 | ROC-AUC: 0.91720 | Proxy Score: 0.72976
+Grand Calibrated    -> LogLoss: 0.23476 | ROC-AUC: 0.91717 | Proxy Score: 0.73013
+Platt Calibrator    -> Slope: 1.0738, Intercept: 0.1136
+
+[5/5] Generating Submissions & Provenance Records...
+Saved: sub_grand_ensemble_v345_calibrated.csv
+  Mean: 0.1533 | Min: 0.00184 | Max: 0.99887 | Estimated Score: 0.73013
+
+========================================================================
+ GRAND PIPELINE COMPLETE IN 610.1s (~10.2 min)
+========================================================================
