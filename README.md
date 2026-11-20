@@ -109,7 +109,7 @@ Follow these exact steps to reproduce the solution from scratch:
 ### Step 1: Clone and Set Up Virtual Environment
 ```bash
 # Navigate to workspace
-cd /path/to/Zindigi_Financial_Stress
+cd /path/to/Zindi_Financial_Stress
 
 # Create python virtual environment
 python3 -m venv .venv
