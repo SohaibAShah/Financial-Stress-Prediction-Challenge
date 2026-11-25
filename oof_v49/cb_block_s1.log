@@ -1,0 +1,9 @@
+Namespace(model='cb', tag='cb_block_s1', depth=6, lr=0.03, seeds='42') (40000, 390)
+seed 42 fold 0 it 579 ll 0.22400 (910s)
+seed 42 fold 1 it 431 ll 0.22922 (3118s)
+seed 42 fold 2 it 535 ll 0.23352 (6930s)
+Warning: less than 75% GPU memory available for training. Free: 3473.933594 Total: 6140.5
+seed 42 fold 3 it 1159 ll 0.23406 (7500s)
+seed 42 fold 4 it 825 ll 0.23552 (8014s)
+seed 42: LL 0.23127 AUC 0.91983
+AVG: LL 0.23127 AUC 0.91983 score 0.73472

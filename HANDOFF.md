@@ -1,5 +1,21 @@
 # HANDOFF - Zindi Financial / Liquidity Stress Prediction (Zindigi)
 
+## STATUS UPDATE 2026-11-25 (read first; older detail below)
+
+- Path: `/home/syed/PhD/Zindi_Competitions/Zindi_Financial_Stress`. The old path `/home/syed/PhD/Zindi_Financial_Stress` is a symlink to it.
+  Some scripts hardcode `/home/syed/PhD/Zindigi_Financial_Stress`, which **no longer exists** (e.g. `generate_v19_podium_submissions.py`). Fix `ROOT` before re-running them.
+- **This file is stale.** Its last recorded public best is v17 `pQhY7h6L` = **0.740242 (rank 6)**. Since then:
+  - Submissions **v18 → v34** were built (`submissions/sub_world_breakthrough_v18_*`, `sub_apex_v26`–`v34_*`).
+  - New training scripts: v23 tabular ResNet, v24, v25 full refit, v27 customer-panel CatBoost.
+  - None of their public scores are recorded here.
+  - A Claude session ("Submission files review and improvement") worked on this on 2026-11-24 and didn't update this file.
+- **Next:**
+  1. Ask the user which v18–v34 files were submitted, their public scores, the current rank, and which 2 are selected for final. Add them to the table below.
+  2. Check the deadline.
+  3. Rank 1 was 0.741339 (gap about 0.0011). Gains this small are mostly blend and calibration tuning against the public leaderboard, which risks overfitting it. Prefer the honest CV (`scripts/cv_harness.py`) to pick finals.
+  4. Ask the user before any Zindi submission.
+
+
 Last updated 2026-10-22 12:26. Read this, then `scripts/generate_v13_stacking.py`, and `submissions/*.csv`.
 
 ## Goal
@@ -66,3 +82,13 @@ $$\text{Score} = 0.6 \times \left(1 - \frac{\text{LogLoss}}{0.595}\right) + 0.4 
    - Only **0.000176** to pass Rank 5 (`Meraj08_21: 0.740143`)!
    - Only **0.000966** to the World Podium (Rank 3 `eigen: 0.740933`)!
    - Only **0.001372** to World #1 (`ghehe: 0.741339`).
+
+## Update 2026-11-25: v49 rebuild after the folder move (no new submission)
+- The move to `Zindi_Competitions/` lost untracked work: `data/` (restored by the user into `data/raw/`; verified, since v38 OOF LL reproduces 0.229437), `data/processed/top250_data.npz`, and all v48/v49 files. The project `.venv` lost its packages; use `/home/syed/miniconda3/envs/flwr/bin/python`.
+- Rebuilt: `scripts/v49/build_cache.py` (regenerates the npz from `src/features_v11.py` + `src/top250_features.json`), `block_features.py`, `common.py`, `train_gbdt.py` (cb/xgb/lgb, `--seeds`), and `stack_nonneg.py` (non-negative logit stack, 20 customer-grouped holdout splits vs the champion recipe 0.736366).
+- Results (score gain vs champion recipe on holdout):
+  - LGB block (3 seeds, LL 0.23227): -0.00005 ± 0.00010.
+  - CatBoost block **1 seed** (LL 0.23127, AUC 0.91983): -0.000002, weight 0.056.
+  - On 2026-11-21 the same CatBoost with 3 seeds gave +0.00016 ± 0.00010 (weight 0.386), so the earlier gain depended on seed averaging. No submission was written.
+- Earlier findings (2026-11-21, lost with the old HANDOFF): no customer-label leak (other rows' labels AUC 0.508), no time overlap between a customer's rows, customer-mean features add nothing, and the target is not log-linear. v48 (an OOF-greedy stack with negative weights) scored 0.739553 / 0.740076 public, worse than the champion.
+- Other projects' jobs (Zindi_AMDGlobal simulator, a grid CNN) share the CPU/GPU and slow CatBoost by about 3–7x.
