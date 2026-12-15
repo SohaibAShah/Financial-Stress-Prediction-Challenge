@@ -1,1 +1,0 @@
-{"args": {"model": "lgb", "tag": "lgb_block", "depth": 5, "lr": 0.02}, "n_features": 390, "logloss": 0.2322668788337127, "auc": 0.9198063284313727, "seconds": 2651.1120212078094}

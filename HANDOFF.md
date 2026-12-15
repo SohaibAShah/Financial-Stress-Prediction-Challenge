@@ -1,5 +1,31 @@
 # HANDOFF - Zindi Financial / Liquidity Stress Prediction (Zindigi)
 
+## LIVE STATUS 2026-11-27 (from the user's Zindi screenshots; supersedes the standings below)
+
+- Closes **30 Nov 2026** (3 days left). Submissions used 80 / 200.
+- Us: **rank 30, 0.740356631**. Rank 1: `clearout` **0.745028417** (gap 0.00467).
+- Selected for final: `6D2um48M` (0.740356631) and `m36nP5C6` (0.740339246). Local filenames for these two IDs are not recorded.
+- In progress: `scripts/v50/train_nn.py` (TabM-style and month-sequence nets) to add stack diversity; outputs in `oof_v50/`.
+
+### v50: TabICL adds real held-out gain (not yet submitted)
+
+- `scripts/v50/train_tabicl.py` (env `.venv/tabicl`, tabicl 2.2.0) on the top-N engineered features (ranking in `oof_v50/lgb_gain_order.csv`).
+- OOF LL / holdout stack gain over the 9-model pool: top25 0.23314 / +0.00031; top40 0.23270 / **+0.00047 (20/20)**; top60 0.23451 / +0.00012.
+- TabM and sequence nets (`train_nn.py`) and a TabICL stacker (one-fold probe) added nothing.
+- Candidates from `make_blend.py` (anchor = v46 trinity): `sub_v50_tabicl2_w10/w20/w30.csv`; held-out gain +0.00029 / **+0.00042** / +0.00039. Gains are measured against a linear pool stack, not the anchor itself.
+- Check the competition rules allow pretrained models before submitting.
+- Second batch (more seeds, 32/50 features, 10 folds) running into `oof_v50/icl_*`.
+- **Submitted `GBD75TEr`** (assumed = `sub_v50_tabicl2_w20.csv`): public **0.740979703** (LL 0.2264208, AUC 0.923258), +0.000623 over previous best, **rank 25**, 81 submissions. Currently checked for final with `m36nP5C6`.
+- **Submitted `v5oQnXjX`** (assumed = `sub_v50_tabicl2_w30.csv`): public **0.741111817** (LL 0.226308262, AUC 0.923304575), +0.000132 over w20; 82 submissions. Final picks now `v5oQnXjX` + `GBD75TEr`. A quadratic through w=0/0.2/0.3 peaks near 0.35 with almost no further gain: stop tuning the weight, add model diversity instead.
+- **Submitted `DqPZACcf`** (`sub_v50_tabicl2_w40.csv`, per user): public **0.741140405** (LL 0.226282563, AUC 0.923311256), +0.000029 over w30; **rank 24**, 83 submissions. Selected: `DqPZACcf` + `v5oQnXjX`. Held-out data favours 20-30% (w40 +0.00023, 15/20), so `GBD75TEr`/`v5oQnXjX` is the safer second pick.
+- **Second batch finished 27 Nov 06:40.** OOF LL / stack gain: top40b 0.23291 / +0.00039; top32 0.23321 / +0.00033; top40_f10 0.23304 / +0.00036; top50 0.23343 / +0.00023. Blend `tabicl5` (25, 32, 40, 40b, 40_f10) w25: +0.000423, the same as the 2-member blend, so no measured held-out gain from batch 2; all 7 members is worse (+0.00036). Files `sub_v50_tabicl5_w20..w40.csv`; next test: `w35` (not yet submitted).
+- **Submitted `jzxYmRav`** (assumed = `sub_v50_tabicl5_w35.csv`): public 0.741097803 (LL 0.226314824, AUC 0.92328608), -0.000043 vs best. Best stays `DqPZACcf` 0.741140405. Selected: `DqPZACcf` + `v5oQnXjX` (recommended to keep).
+- **TabDPT (27 Nov, `scripts/v50/train_tabdpt.py`, env `.venv/tabdpt`, tabdpt 1.3.2).** OOF LL / stack gain: top25 0.23105 / +0.00048; top40 0.23149 / +0.00035; top80 0.23308 / +0.00031. Blend `mix_i5d3` (family-equal mean of 5 TabICL + 3 TabDPT): held-out w35 +0.00062, w40 +0.00060 (20/20), vs +0.00042 for TabICL only. Next test: `sub_v50_mix_i5d3_w40.csv` (not yet submitted). TabICL fine-tuning (`--finetune`) gave practically nothing on one same-split fold (0.22380 vs 0.22398).
+- **NEW BEST `DKFGvCNv` = `sub_v50_mix_i5d3_w40.csv`** (filename confirmed on Zindi): public **0.74120836** (LL 0.226190247, AUC 0.923248414), +0.000068 vs `DqPZACcf`, below the 0.7413-0.7415 guess. Selected for final: `DKFGvCNv` + `DqPZACcf`. As of the latest leaderboard screenshot: **rank 24**, 85 submissions.
+- **Second TabDPT batch (27 Nov 17:34-19:55, `scripts/v50/queue_tabdpt.sh`): no gain.** OOF LL: top20 0.23187, top32 0.23181, top16 0.23184, top25b 0.23188, top25_qn 0.23444 (`--normalizer quantile-normal`). Context 12288 (`dpt_top25_c12k`) hit the 40-min timeout after 3 folds (0.23218 / 0.22396 / 0.23105), nothing saved. Held-out gain at w35: old `mix_i5d3` recipe +0.000618; +4 new (no qn) +0.000606; +5 new +0.000585 (paired -0.000033, better in 3/20). No new submission files; keep the current final picks.
+- Second batch paused 27 Nov 04:30 at the user's request and **resumed 05:43** (restarted from the first model). Command:
+  `for cfg in "icl_top40b 40 8 7 5" "icl_top32 32 8 123 5" "icl_top40_f10 40 4 11 10" "icl_top50 50 8 999 5"; do set -- $cfg; .venv/tabicl/bin/python -u scripts/v50/train_tabicl.py --tag $1 --features top --top $2 --estimators $3 --seed $4 --folds $5 > oof_v50/$1.log 2>&1; done`
+
 ## STATUS UPDATE 2026-11-25 (read first; older detail below)
 
 - Path: `/home/syed/PhD/Zindi_Competitions/Zindi_Financial_Stress`. The old path `/home/syed/PhD/Zindi_Financial_Stress` is a symlink to it.

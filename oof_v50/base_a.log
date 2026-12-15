@@ -1,0 +1,2 @@
+Namespace(tag='base_a', features='top', folds=5, only=1, finetune=0, ft_lr=1e-05, chunk=3000, top=40, estimators=8, seed=42) (40000, 45)
+fold 0 ll 0.22398 auc 0.92605 (34s)

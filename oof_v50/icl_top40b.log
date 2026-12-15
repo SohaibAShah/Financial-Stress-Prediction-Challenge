@@ -1,0 +1,12 @@
+Namespace(tag='icl_top40b', features='top', folds=5, only=0, top=40, estimators=8, seed=7) (40000, 45)
+fold 0 ll 0.22998 auc 0.92074 (100s)
+fold 0 test done (203s) peak GPU 3.8 GB
+fold 1 ll 0.22708 auc 0.92427 (269s)
+fold 1 test done (340s) peak GPU 3.8 GB
+fold 2 ll 0.23718 auc 0.91731 (389s)
+fold 2 test done (462s) peak GPU 3.8 GB
+fold 3 ll 0.23776 auc 0.91466 (526s)
+fold 3 test done (615s) peak GPU 3.8 GB
+fold 4 ll 0.23255 auc 0.91892 (671s)
+fold 4 test done (748s) peak GPU 3.8 GB
+ALL: LL 0.23291 AUC 0.91910 score 0.73277

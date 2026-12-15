@@ -1,0 +1,8 @@
+Namespace(arch='tabm', tag='tabm_a_s1', seeds='42', folds=5, k=32, width=256, bins=24, emb=8, lr=0.002, wd=0.02, drop=0.15, batch=256, epochs=100, patience=12) numeric features 343
+seed 42 fold 0 epoch 6 ll 0.23181 (33s)
+seed 42 fold 1 epoch 7 ll 0.23597 (66s)
+seed 42 fold 2 epoch 6 ll 0.24142 (98s)
+seed 42 fold 3 epoch 6 ll 0.24239 (132s)
+seed 42 fold 4 epoch 7 ll 0.24429 (201s)
+{'seed': 42, 'logloss': 0.23917558328471308, 'auc': 0.9140514362745098}
+AVG: LL 0.23918 AUC 0.91405 score 0.72444

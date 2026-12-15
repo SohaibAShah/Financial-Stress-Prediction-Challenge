@@ -1,0 +1,80 @@
+== dpt_top20 start 17:34:43
+Namespace(tag='dpt_top20', top=20, context=8192, ens=3, seed=99, reduction='subsample', normalizer='standard', only=0) (40000, 25)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+fold 0 ll 0.23084 auc 0.91938 (46s)
+fold 0 test done (190s)
+fold 1 ll 0.23382 auc 0.91722 (232s)
+fold 1 test done (380s)
+fold 2 ll 0.23200 auc 0.91745 (420s)
+fold 2 test done (560s)
+fold 3 ll 0.23399 auc 0.91801 (601s)
+fold 3 test done (741s)
+fold 4 ll 0.22871 auc 0.92344 (781s)
+fold 4 test done (920s)
+ALL: LL 0.23187 AUC 0.91894 score 0.73376
+== dpt_top32 start 17:50:25
+Namespace(tag='dpt_top32', top=32, context=8192, ens=3, seed=5, reduction='subsample', normalizer='standard', only=0) (40000, 37)
+fold 0 ll 0.22683 auc 0.92196 (43s)
+fold 0 test done (183s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+fold 1 ll 0.22518 auc 0.92461 (225s)
+fold 1 test done (366s)
+fold 2 ll 0.24076 auc 0.91207 (441s)
+fold 2 test done (788s)
+fold 3 ll 0.23806 auc 0.91463 (885s)
+fold 3 test done (1234s)
+fold 4 ll 0.22823 auc 0.92259 (1329s)
+fold 4 test done (1618s)
+ALL: LL 0.23181 AUC 0.91897 score 0.73383
+== dpt_top16 start 18:17:45
+Namespace(tag='dpt_top16', top=16, context=8192, ens=3, seed=11, reduction='subsample', normalizer='standard', only=0) (40000, 21)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+fold 0 ll 0.23458 auc 0.91585 (96s)
+fold 0 test done (435s)
+fold 1 ll 0.24432 auc 0.90959 (530s)
+fold 1 test done (871s)
+fold 2 ll 0.22867 auc 0.92434 (966s)
+fold 2 test done (1245s)
+fold 3 ll 0.22385 auc 0.92439 (1286s)
+fold 3 test done (1427s)
+fold 4 ll 0.22778 auc 0.92063 (1467s)
+fold 4 test done (1607s)
+ALL: LL 0.23184 AUC 0.91889 score 0.73377
+== dpt_top25b start 18:44:53
+Namespace(tag='dpt_top25b', top=25, context=8192, ens=3, seed=123, reduction='subsample', normalizer='standard', only=0) (40000, 30)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+fold 0 ll 0.24343 auc 0.90976 (42s)
+fold 0 test done (182s)
+fold 1 ll 0.22193 auc 0.92702 (222s)
+fold 1 test done (365s)
+fold 2 ll 0.23199 auc 0.91811 (406s)
+fold 2 test done (546s)
+fold 3 ll 0.23128 auc 0.91929 (586s)
+fold 3 test done (733s)
+fold 4 ll 0.23076 auc 0.92183 (774s)
+fold 4 test done (920s)
+ALL: LL 0.23188 AUC 0.91913 score 0.73382
+== dpt_top25_qn start 19:00:33
+Namespace(tag='dpt_top25_qn', top=25, context=8192, ens=3, seed=77, reduction='subsample', normalizer='quantile-normal', only=0) (40000, 30)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+fold 0 ll 0.24340 auc 0.90901 (42s)
+fold 0 test done (181s)
+fold 1 ll 0.23245 auc 0.91908 (221s)
+fold 1 test done (362s)
+fold 2 ll 0.23262 auc 0.91742 (402s)
+fold 2 test done (540s)
+fold 3 ll 0.23478 auc 0.91739 (580s)
+fold 3 test done (714s)
+fold 4 ll 0.22894 auc 0.92400 (753s)
+fold 4 test done (887s)
+ALL: LL 0.23444 AUC 0.91726 score 0.73049
+== dpt_top25_c12k start 19:15:38
+Namespace(tag='dpt_top25_c12k', top=25, context=12288, ens=3, seed=314, reduction='subsample', normalizer='standard', only=0) (40000, 30)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+fold 0 ll 0.23218 auc 0.91609 (80s)
+fold 0 test done (344s)
+fold 1 ll 0.22396 auc 0.92613 (686s)
+fold 1 test done (1699s)
+fold 2 ll 0.23105 auc 0.91960 (2140s)
+== dpt_top25_c12k FAILED (exit 124)
+== batch done 19:55:40

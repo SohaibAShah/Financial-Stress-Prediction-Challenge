@@ -1,7 +1,0 @@
-repeat 0: logloss 0.27723 AUC 0.88150 proxy 0.67304 (59s)
-repeat 1: logloss 0.27698 AUC 0.88256 proxy 0.67372 (109s)
-repeat 2: logloss 0.27761 AUC 0.88147 proxy 0.67265 (167s)
-
-single repeat: logloss 0.27727 +/- 0.00032, AUC 0.88184 +/- 0.00062
-repeat-averaged OOF: logloss 0.27249 AUC 0.88816 | cross-fitted calibration: logloss 0.26780
-best iteration mean 490 (range [343, 646]); saved /home/syed/PhD/Zindigi_Financial_Stress/runs/lgb_raw_v1_20261020_134804

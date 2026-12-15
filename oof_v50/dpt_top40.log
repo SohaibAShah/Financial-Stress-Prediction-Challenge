@@ -1,0 +1,13 @@
+Namespace(tag='dpt_top40', top=40, context=8192, ens=3, seed=42, reduction='subsample', only=0) (40000, 45)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+fold 0 ll 0.22357 auc 0.92643 (63s)
+fold 0 test done (206s)
+fold 1 ll 0.22850 auc 0.92151 (250s)
+fold 1 test done (395s)
+fold 2 ll 0.23472 auc 0.91691 (436s)
+fold 2 test done (586s)
+fold 3 ll 0.23375 auc 0.91778 (627s)
+fold 3 test done (774s)
+fold 4 ll 0.23690 auc 0.91458 (816s)
+fold 4 test done (964s)
+ALL: LL 0.23149 AUC 0.91927 score 0.73428

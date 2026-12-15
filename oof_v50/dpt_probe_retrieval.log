@@ -1,0 +1,2 @@
+Namespace(tag='dpt_probe_retrieval', top=40, context=2048, ens=2, seed=42, reduction='retrieval', only=1) (40000, 45)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.

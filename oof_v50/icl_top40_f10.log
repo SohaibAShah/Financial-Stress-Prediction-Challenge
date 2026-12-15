@@ -1,0 +1,22 @@
+Namespace(tag='icl_top40_f10', features='top', folds=10, only=0, top=40, estimators=4, seed=11) (40000, 45)
+fold 0 ll 0.22656 auc 0.92451 (55s)
+fold 0 test done (105s) peak GPU 3.9 GB
+fold 1 ll 0.24681 auc 0.90652 (144s)
+fold 1 test done (181s) peak GPU 3.9 GB
+fold 2 ll 0.24610 auc 0.91073 (228s)
+fold 2 test done (264s) peak GPU 3.9 GB
+fold 3 ll 0.24741 auc 0.91013 (312s)
+fold 3 test done (370s) peak GPU 3.9 GB
+fold 4 ll 0.23229 auc 0.92319 (408s)
+fold 4 test done (454s) peak GPU 3.9 GB
+fold 5 ll 0.22685 auc 0.92521 (502s)
+fold 5 test done (530s) peak GPU 3.9 GB
+fold 6 ll 0.21574 auc 0.93223 (573s)
+fold 6 test done (608s) peak GPU 3.9 GB
+fold 7 ll 0.22999 auc 0.91897 (651s)
+fold 7 test done (696s) peak GPU 3.9 GB
+fold 8 ll 0.22359 auc 0.92305 (737s)
+fold 8 test done (771s) peak GPU 3.9 GB
+fold 9 ll 0.23507 auc 0.91775 (803s)
+fold 9 test done (850s) peak GPU 3.9 GB
+ALL: LL 0.23304 AUC 0.91913 score 0.73265

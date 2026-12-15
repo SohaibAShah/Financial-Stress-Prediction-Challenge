@@ -1,0 +1,19 @@
+Namespace(tag='icl_top40', features='top', folds=5, only=0, top=40, estimators=8, seed=2024) (40000, 45)
+fold 0 ll 0.23079 auc 0.92168 (836s)
+fold 0 test done (1164s) peak GPU 3.8 GB
+fold 1 ll 0.23138 auc 0.92021 (1332s)
+fold 1 test done (1704s) peak GPU 3.8 GB
+fold 2 ll 0.23351 auc 0.91853 (1908s)
+fold 2 test done (3544s) peak GPU 3.8 GB
+fold 3 ll 0.23977 auc 0.91339 (7218s)
+fold 3 test done (7382s) peak GPU 3.8 GB
+fold 4 ll 0.22806 auc 0.92344 (8250s)
+fold 4 test done (8347s) peak GPU 3.8 GB
+ALL: LL 0.23270 AUC 0.91936 score 0.73309
+Traceback (most recent call last):
+  File "/home/syed/PhD/Zindi_Competitions/Zindi_Financial_Stress/scripts/v50/train_tabicl.py", line 67, in <module>
+    'tabicl': tabicl.__version__, 'torch': torch.__version__, 'script_sha256': sha(__file__),
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/syed/PhD/Zindi_Competitions/Zindi_Financial_Stress/.venv/tabicl/lib/python3.11/site-packages/tabicl/__init__.py", line 36, in __getattr__
+    raise AttributeError(f"module 'tabicl' has no attribute {name}")
+AttributeError: module 'tabicl' has no attribute __version__
