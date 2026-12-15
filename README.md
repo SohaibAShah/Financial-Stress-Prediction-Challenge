@@ -81,7 +81,8 @@ Implemented across `src/features.py` through `src/features_v11.py`, `src/top250_
 │   ├── v50/                            # TabM, TabICL, TabDPT training & logit blending
 │   └── ...                             # Diagnostics, slope tests, & submission generators
 ├── notebooks/                          # Exploratory & walkthrough notebooks
-├── oof*/                               # Out-of-fold & test probability arrays (v1–v50)
+├── oof/                                # Out-of-fold & test probability arrays (v1–v50)
+├── logs/                               # Training & experiment execution logs
 ├── submissions/                        # Generated & verified submission CSVs
 ├── train.py                            # End-to-end base pipeline entrypoint
 ├── requirements.txt                    # Python dependencies
@@ -124,7 +125,7 @@ python scripts/v49/train_gbdt.py --model cb --seeds 42 2024 777
 python scripts/v49/stack_nonneg.py --write
 
 # Evaluate v50 tabular foundation models (TabICL / TabDPT)
-python scripts/v50/stack_eval.py oof_v50/oof_dpt_top25.npy
+python scripts/v50/stack_eval.py oof/oof_v50/oof_dpt_top25.npy
 ```
 
 ---
