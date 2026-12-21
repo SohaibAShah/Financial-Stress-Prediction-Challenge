@@ -1,9 +1,9 @@
 # Financial Stress Prediction Challenge — Zindi Competition Solution
 
 [![Zindi Competition](https://img.shields.io/badge/Zindi-Financial%20Stress%20Prediction%20Challenge-2563EB?style=for-the-badge)](https://zindi.world/competitions/financial-stress-prediction-challenge-2026-10-09)
-[![Best Public Score](https://img.shields.io/badge/Public%20Score-0.740356631-10B981?style=for-the-badge)](#2-performance--leaderboard-progression)
-[![Log Loss](https://img.shields.io/badge/Public%20Log%20Loss-0.226901215-059669?style=for-the-badge)](#2-performance--leaderboard-progression)
-[![ROC-AUC](https://img.shields.io/badge/Public%20ROC--AUC-0.922911450-0EA5E9?style=for-the-badge)](#2-performance--leaderboard-progression)
+[![Private Rank](https://img.shields.io/badge/Private%20Rank-%2321%20of%20204-F59E0B?style=for-the-badge)](#2-performance--leaderboard-progression)
+[![Private Score](https://img.shields.io/badge/Private%20Score-0.734375074-10B981?style=for-the-badge)](#2-performance--leaderboard-progression)
+[![Public Score](https://img.shields.io/badge/Public%20Score-0.74120836-0EA5E9?style=for-the-badge)](#2-performance--leaderboard-progression)
 
 > **Competition**: [Beginner Track: Financial Stress Prediction Challenge (October Edition)](https://zindi.world/competitions/financial-stress-prediction-challenge-2026-10-09)  
 > **Task**: Predict `liquidity_stress_next_30d` (binary: `0` or `1`) from 6 months of historical mobile-money behavioral and transactional data.  
@@ -36,7 +36,10 @@ where `0.595` is the starter benchmark Log Loss. Because Log Loss carries a mult
 | **v13–v17 Meta-Stack** | Multi-tier stacking & parabolic optimum (`pQhY7h6L`) | `0.227028` | **`0.922946`** | `0.740242` |
 | **v47 Quad Champion** | Multi-architecture trajectory Pareto blend (`aEjpN4xp`) | `0.226924` | `0.922911` | `0.740333326` |
 | **v51 Tri-Master Soft** | Champion + CatBoost trajectory + XGBoost slopes (`m36nP5C6`) | `0.226918417` | `0.922911353` | `0.740339246` |
-| **v50 Soft Champion** | **Optimal temperature calibration ($\gamma^*=0.98217$, `6D2um48M`)** | **`0.226901215`** | **`0.922911450`** | **`0.740356631`** |
+| **v50 Soft Champion** | Optimal temperature calibration ($\gamma^*=0.98217$, `6D2um48M`) | `0.226901215` | `0.922911450` | `0.740356631` |
+| **Final Selection (#21 / 204)** | **v50 TabICL + TabDPT + Champion Logit Blend** | **`0.226190247`** | **`0.923248414`** | **`0.74120836`** |
+
+> **Final Private Leaderboard Result (`SohaibAShah`)**: **Rank #21 of 204** (85 submissions) — Private Score **`0.734375074`** (Private Log Loss: `0.231298177`, Private ROC-AUC: `0.919042336`).
 
 ---
 
@@ -68,7 +71,23 @@ Implemented across `src/features.py` through `src/features_v11.py`, `src/top250_
 
 ---
 
-## 4. Repository Structure
+## 4. Post-Competition Analysis: Pure ML (#21) vs. 7-Factor Structural Probit (#4)
+
+After the competition closed, we benchmarked our general-purpose ML/DL ensemble against Team JIGL's #4 private leaderboard solution ([`josetseph/Zindi-Financial-Stress-Prediction-Challenge`](https://github.com/josetseph/Zindi-Financial-Stress-Prediction-Challenge)). Full details are documented in [`reports/structural_probit_comparison.md`](reports/structural_probit_comparison.md).
+
+| Dimension | Our Solution (`SohaibAShah`, #21) | Team JIGL (`josetseph`, #4) |
+| :--- | :--- | :--- |
+| **Approach** | Multi-architecture ML/DL ensemble (GBDTs + Neural Nets + TabICL + TabDPT) | Deterministic 7-factor structural probit $\Phi((S + c)/0.35)$ |
+| **Features** | 250–390+ engineered domain, slope, & block features | 7 exact risk factors |
+| **Link & Calibration** | Logistic (`logit`) stacking + global test-prior shift | Gaussian CDF (`probit`) + per-snapshot 99th-pct cap & 15% intercept |
+| **Public LB** | `0.74120836` (`LL 0.226190247`, `AUC 0.923248414`) | `0.744516108` (`LL 0.223711`, `AUC 0.925267`) |
+| **Private LB** | `0.734375074` (`LL 0.231298177`, `AUC 0.919042336`) | `0.735737736` (`LL 0.230235`, `AUC 0.919769`) |
+
+**Key Insight**: The competition's synthetic labels behave as the top 15% per monthly snapshot of a 7-factor weighted linear index plus Gaussian noise ($\sigma \approx 0.35$). Without reverse-engineering that generator or using test-row-order snapshot grouping, our pure ML + Tabular Foundation Model pipeline reached `0.74120836` Public LB — matching the practical ceiling of standard ML ensembles on this task (even Team JIGL's own 9-model, 10-seed ML blend peaked at `0.741800744` Public LB).
+
+---
+
+## 5. Repository Structure
 
 ```text
 ├── src/                                # Core feature engineering & model modules
@@ -80,6 +99,8 @@ Implemented across `src/features.py` through `src/features_v11.py`, `src/top250_
 │   ├── v49/                            # Cache builder, block features, GBDT & NNLS stack
 │   ├── v50/                            # TabM, TabICL, TabDPT training & logit blending
 │   └── ...                             # Diagnostics, slope tests, & submission generators
+├── reports/                            # Post-competition analysis & benchmark comparisons
+│   └── structural_probit_comparison.md # Comparison vs. #4 7-factor structural probit
 ├── notebooks/                          # Exploratory & walkthrough notebooks
 ├── oof/                                # Out-of-fold & test probability arrays (v1–v50)
 ├── logs/                               # Training & experiment execution logs
@@ -92,7 +113,7 @@ Implemented across `src/features.py` through `src/features_v11.py`, `src/top250_
 
 ---
 
-## 5. Quickstart & Reproducibility
+## 6. Quickstart & Reproducibility
 
 ### 1. Environment Setup
 ```bash
@@ -130,7 +151,7 @@ python scripts/v50/stack_eval.py oof/oof_v50/oof_dpt_top25.npy
 
 ---
 
-## 6. Acknowledgments
+## 7. Acknowledgments
 
 - Competition hosted by **Zindi** ([Financial Stress Prediction Challenge](https://zindi.world/competitions/financial-stress-prediction-challenge-2026-10-09)).
 - Built with LightGBM, XGBoost, CatBoost, PyTorch, scikit-learn, SciPy, TabICL, and TabDPT.
